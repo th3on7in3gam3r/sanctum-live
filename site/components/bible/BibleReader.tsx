@@ -44,7 +44,7 @@ const STORAGE = {
   compareOn: 'plcc_bible_compare_on_v1',
   verses: 'plcc_bible_verses_v1',
 };
-/** The church's chat (Jordan) and community feed (Tribes). */
+/** The church's chat (Ka Link; "Jordan" in older code) and community feed (Tribes). */
 const JORDAN_ORIGIN = (process.env.NEXT_PUBLIC_JORDAN_ORIGIN || 'https://plcc-chat.vercel.app').replace(/\/+$/, '');
 const TRIBES_ORIGIN = (process.env.NEXT_PUBLIC_TRIBES_ORIGIN || 'https://plcc-connect.vercel.app').replace(/\/+$/, '');
 type Passage = { t: string; b: string; c: number; from: number; to: number };
@@ -839,7 +839,7 @@ export function BibleReader({
                       </Link>
                       <div className="mt-2 flex items-center gap-1">
                         <button type="button" onClick={() => void copySaved(v)} aria-label={`Copy ${v.ref}`} title="Copy" className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-ink/70 hover:bg-ink/5 ${focusRing}`}><I.copy className="h-4 w-4" /></button>
-                        <button type="button" onClick={() => openOut(jordanShareUrl(v))} className={`inline-flex h-9 items-center gap-1.5 rounded-full bg-forest-800 px-3 text-[13px] font-semibold text-cream hover:bg-forest-900 ${focusRing}`}><I.chat className="h-4 w-4" /> Jordan</button>
+                        <button type="button" onClick={() => openOut(jordanShareUrl(v))} className={`inline-flex h-9 items-center gap-1.5 rounded-full bg-forest-800 px-3 text-[13px] font-semibold text-cream hover:bg-forest-900 ${focusRing}`}><I.chat className="h-4 w-4" /> Ka Link</button>
                         <button type="button" onClick={() => openOut(`https://wa.me/?text=${encodeURIComponent(savedVerseText(v))}`)} aria-label={`Share ${v.ref} on WhatsApp`} title="WhatsApp" className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-[#128c4a] hover:bg-ink/5 ${focusRing}`}><I.whatsapp className="h-4 w-4" /></button>
                         <button type="button" onClick={() => openOut(tribesShareUrl(v))} aria-label={`Post ${v.ref} to Tribes`} title="Post to Tribes" className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-ink/70 hover:bg-ink/5 ${focusRing}`}><I.people className="h-4 w-4" /></button>
                         <button type="button" onClick={() => removeSavedVerse(v)} aria-label={`Remove ${v.ref}`} title="Remove" className={`ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-ink/45 hover:bg-ink/5 hover:text-ink ${focusRing}`}><I.trash className="h-4 w-4" /></button>
@@ -1192,7 +1192,7 @@ export function BibleReader({
               {[
                 { label: selectionSaved ? 'Saved' : 'Save', icon: <I.bookmark className={`h-5 w-5 ${selectionSaved ? 'text-gold' : ''}`} filled={selectionSaved} />, onClick: toggleSavedVerse, pressed: selectionSaved },
                 { label: 'Copy', icon: <I.copy className="h-5 w-5" />, onClick: () => void copySelection() },
-                { label: 'Jordan', icon: <I.chat className="h-5 w-5" />, onClick: () => openOut(jordanShareUrl(selectionPassage)), accent: 'gold' as const },
+                { label: 'Ka Link', icon: <I.chat className="h-5 w-5" />, onClick: () => openOut(jordanShareUrl(selectionPassage)), accent: 'gold' as const },
                 { label: 'WhatsApp', icon: <I.whatsapp className="h-5 w-5" />, onClick: whatsappSelection, accent: 'wa' as const },
                 { label: 'Tribes', icon: <I.people className="h-5 w-5" />, onClick: () => openOut(tribesShareUrl(selectionPassage)) },
               ].map((b) => (
@@ -1201,7 +1201,7 @@ export function BibleReader({
                   type="button"
                   onClick={b.onClick}
                   aria-pressed={b.pressed}
-                  aria-label={b.label === 'Jordan' ? 'Share to Jordan' : b.label === 'Tribes' ? 'Post to Tribes' : b.label}
+                  aria-label={b.label === 'Ka Link' ? 'Share to Ka Link' : b.label === 'Tribes' ? 'Post to Tribes' : b.label}
                   className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold ${focusRing} ${
                     b.accent === 'gold' ? 'bg-gold text-forest-950' : b.accent === 'wa' ? 'bg-[#25d366] text-[#0b2b17]' : 'hover:bg-white/10'
                   }`}
@@ -1224,7 +1224,7 @@ export function BibleReader({
               <I.copy className="h-4 w-4" /> Copy
             </button>
             <button type="button" onClick={() => openOut(jordanShareUrl(selectionPassage))} className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-3.5 text-sm font-bold text-forest-950 hover:brightness-105 ${focusRing}`}>
-              <I.chat className="h-4 w-4" /> Share to Jordan
+              <I.chat className="h-4 w-4" /> Share to Ka Link
             </button>
             <button type="button" onClick={whatsappSelection} className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#25d366] px-3.5 text-sm font-bold text-[#0b2b17] hover:brightness-105 ${focusRing}`}>
               <I.whatsapp className="h-4 w-4" /> {compareOn && compare ? 'Both languages' : 'WhatsApp'}
