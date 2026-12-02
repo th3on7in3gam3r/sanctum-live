@@ -27,7 +27,10 @@ export default async function SermonDetailPage({ params }: Params) {
   const { id } = await params;
   const [sermon, { t }] = await Promise.all([getSermon(id), getDictionary()]);
   if (!sermon) notFound();
-  const albums = await listPublicAlbums(`?sermonId=${sermon.id}`);
+  // Built-in YouTube messages (id "yt-…") have no CMS row, so no linked albums.
+  const albums = sermon.id.startsWith('yt-')
+    ? { albums: [] as Awaited<ReturnType<typeof listPublicAlbums>>['albums'] }
+    : await listPublicAlbums(`?sermonId=${sermon.id}`).catch(() => ({ albums: [] as Awaited<ReturnType<typeof listPublicAlbums>>['albums'] }));
   const video = sermonJsonLd(sermon, `${siteEnv().siteUrl}/sermons/${sermon.id}`);
 
   return (

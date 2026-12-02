@@ -35,7 +35,7 @@ describe('pastor messages on /sermons', () => {
     });
     expect(rows.find((r) => r.id === 'yt-Sv0UklIhKXg')!.preachedOn).toBe('2026-11-09');
     expect(rows.find((r) => r.id === 'yt-FfcJsvnAA7k')!.preachedOn).toBe('2026-10-15');
-    expect(rows.find((r) => r.id === 'yt-oLfVZbQ1qho')!.preachedOn).toBe('2026-12-02');
+    expect(rows.find((r) => r.id === 'yt-D9YENUvaIPE')!.preachedOn).toBe('2026-12-02');
   });
 
   it('reads the upload day from a watch page', () => {
