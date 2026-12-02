@@ -65,7 +65,7 @@ export default async function EventsPage() {
       {next ? (
         <article className="relative z-10 mx-auto -mt-24 grid max-w-6xl items-center gap-8 px-4 min-[900px]:grid-cols-2 sm:px-6">
           <div className="relative">
-            <PhotoTile src={next.imageUrl} sizes="(min-width: 900px) 40vw, 100vw" className="min-h-[320px] rounded-[22px]" />
+            <PhotoTile fit="contain" src={next.imageUrl} sizes="(min-width: 900px) 40vw, 100vw" className="min-h-[320px] rounded-[22px]" />
             <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-ink">{e.nextUp}</span>
           </div>
           <div className="rounded-[26px] bg-cream p-6 text-ink">

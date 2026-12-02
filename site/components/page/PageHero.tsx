@@ -18,6 +18,7 @@ export function PageHero({
   accent,
   lede,
   photo,
+  photoFit,
   variant = 'split',
   jumps = [],
   aside,
@@ -29,6 +30,7 @@ export function PageHero({
   accent?: string;
   lede?: string;
   photo?: string | null;
+  photoFit?: 'cover' | 'contain';
   variant?: 'split' | 'centered' | 'overlap';
   jumps?: { href: string; label: string }[];
   aside?: React.ReactNode;
@@ -70,6 +72,7 @@ export function PageHero({
           <GlowPhoto
             src={photo}
             alt=""
+            fit={photoFit}
             sizes="(min-width: 900px) 40vw, 100vw"
             className="min-h-[420px] rounded-t-[220px] border border-gold/80"
           />

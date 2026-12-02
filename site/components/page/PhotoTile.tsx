@@ -5,11 +5,13 @@ export function PhotoTile({
   alt = '',
   className = '',
   sizes,
+  fit,
 }: {
   src?: string | null;
   alt?: string;
   className?: string;
   sizes: string;
+  fit?: 'cover' | 'contain';
 }) {
-  return <GlowPhoto src={src} alt={alt} sizes={sizes} className={className} />;
+  return <GlowPhoto src={src} alt={alt} sizes={sizes} className={className} fit={fit} />;
 }
