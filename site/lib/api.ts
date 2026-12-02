@@ -9,6 +9,7 @@ import {
 import { publishedSermonRows } from '@shared/sermons.ts';
 import { PASTOR_MESSAGES, newestFirst, pastorSermons, uploadDayFromHtml } from '@shared/pastorMessages.ts';
 import { kampalaDay, youtubeId } from '@shared/youtube.ts';
+import { mergeCanaanEvents, type CanaanEventRow } from '@shared/canaanEvents.ts';
 import { siteEnv } from './env';
 
 const REVALIDATE_SECONDS = 300;
@@ -108,8 +109,33 @@ export async function listAnnouncements(): Promise<PublicAnnouncement[]> {
   }));
 }
 
+// PLCC Canaan's Supabase. The publishable key is public by design; events are readable by anon (RLS).
+const CANAAN_SUPABASE_URL = process.env.CANAAN_SUPABASE_URL || 'https://phrsewnxcezqsfzpxzqj.supabase.co';
+const CANAAN_SUPABASE_KEY = process.env.CANAAN_SUPABASE_KEY || 'sb_publishable_V9Ku6qR6ruK_6gFIZb4vDA_iEWjDk5W';
+
+async function canaanEventRows(): Promise<CanaanEventRow[]> {
+  try {
+    const select = 'id,name,date,time,end_time,starts_at,location,description,image_url,status';
+    const response = await fetch(`${CANAAN_SUPABASE_URL}/rest/v1/events?select=${select}&status=eq.approved`, {
+      headers: { apikey: CANAAN_SUPABASE_KEY },
+      signal: AbortSignal.timeout(5000),
+      next: { revalidate: REVALIDATE_SECONDS, tags: ['events'] },
+    });
+    if (!response.ok) return [];
+    const body = await response.json();
+    return Array.isArray(body) ? body as CanaanEventRow[] : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function listEvents(): Promise<PublicEvent[]> {
-  const payload = await publicGet('/events', 'events');
+  const [cms, canaan] = await Promise.all([listCmsEvents(), canaanEventRows()]);
+  return mergeCanaanEvents(cms, canaan, new Date()).map((event) => publicEventSchema.parse(event));
+}
+
+async function listCmsEvents(): Promise<PublicEvent[]> {
+  const payload = await publicGet('/events', 'events').catch(() => null);
   if (!payload) return [];
   const rows = z.object({ events: z.array(z.record(z.string(), z.unknown())) }).parse(payload).events;
   return rows.map((row) => publicEventSchema.parse({

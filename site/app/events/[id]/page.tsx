@@ -28,7 +28,10 @@ export default async function EventDetailPage({ params }: Params) {
   const { id } = await params;
   const [event, { t }] = await Promise.all([getEvent(id), getDictionary()]);
   if (!event) notFound();
-  const albums = await listPublicAlbums(`?eventId=${event.id}`);
+  // Canaan events (id "canaan-…") have no CMS row, so no linked albums.
+  const albums = event.id.startsWith('canaan-')
+    ? { albums: [] as Awaited<ReturnType<typeof listPublicAlbums>>['albums'] }
+    : await listPublicAlbums(`?eventId=${event.id}`).catch(() => ({ albums: [] as Awaited<ReturnType<typeof listPublicAlbums>>['albums'] }));
 
   return (
     <article>
