@@ -7,6 +7,8 @@ import {
   sermonSchema,
 } from '@shared/validations/cms.ts';
 import { publishedSermonRows } from '@shared/sermons.ts';
+import { PASTOR_MESSAGES, newestFirst, pastorSermons, uploadDayFromHtml } from '@shared/pastorMessages.ts';
+import { kampalaDay, youtubeId } from '@shared/youtube.ts';
 import { siteEnv } from './env';
 
 const REVALIDATE_SECONDS = 300;
@@ -125,11 +127,39 @@ export async function getEvent(id: string): Promise<PublicEvent | null> {
   return events.find((event) => event.id === id) ?? null;
 }
 
+async function youtubeUploadDay(videoId: string): Promise<string | null> {
+  try {
+    const response = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+      headers: { 'user-agent': 'Mozilla/5.0', 'accept-language': 'en' },
+      signal: AbortSignal.timeout(5000),
+      next: { revalidate: 86400 },
+    });
+    return response.ok ? uploadDayFromHtml(await response.text()) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function listSermons(): Promise<PublicSermon[]> {
   const payload = await publicGet('/sermons', 'sermons');
-  if (!payload) return [];
-  const rows = z.object({ sermons: z.array(z.record(z.string(), z.unknown())) }).parse(payload).sermons;
-  return publishedSermonRows(rows).map((row) => publicSermonSchema.parse(normalizeSermon(row)));
+  const rows = payload
+    ? z.object({ sermons: z.array(z.record(z.string(), z.unknown())) }).parse(payload).sermons
+    : [];
+  const cms = publishedSermonRows(rows).map((row) => publicSermonSchema.parse(normalizeSermon(row)));
+
+  const existingVideoIds = rows.flatMap((row) => {
+    const id = typeof row.youtubeVideoId === 'string' ? row.youtubeVideoId : youtubeId(typeof row.youtubeUrl === 'string' ? row.youtubeUrl : null);
+    return id ? [id] : [];
+  });
+  const missing = PASTOR_MESSAGES.filter((m) => !m.preachedOn && !existingVideoIds.includes(m.videoId));
+  const days = await Promise.all(missing.map(async (m) => [m.videoId, await youtubeUploadDay(m.videoId)] as const));
+  const extra = pastorSermons({
+    existingVideoIds,
+    uploadDays: Object.fromEntries(days),
+    today: kampalaDay(new Date().toISOString()),
+  }).map((row) => publicSermonSchema.parse(row));
+
+  return newestFirst([...cms, ...extra]);
 }
 
 export async function getSermon(id: string): Promise<PublicSermon | null> {
