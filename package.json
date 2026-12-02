@@ -20,7 +20,8 @@
     "build:extension": "vite build --config extension/vite.config.ts",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name phase_1b2_audio",
-    "prisma:seed": "tsx prisma/seed.ts"
+    "prisma:seed": "tsx prisma/seed.ts",
+    "seed:pastor-messages": "tsx scripts/seed-pastor-messages.ts"
   },
   "dependencies": {
     "@clerk/express": "^2.1.59",
