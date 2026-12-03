@@ -12,7 +12,7 @@ export type CoreDepartment = {
 export const coreDepartments: readonly CoreDepartment[] = [
   {
     name: 'Worship and Music Department (Choir / Praise Team)', category: 'spiritual',
-    leads: ['Babra Katusiime'],
+    leads: ['Barbrah Katusiime'],
     description: 'Leads the congregation in praise and worship through singing and musical instruments.',
   },
   {
