@@ -24,9 +24,9 @@ export async function generateMetadata() {
 }
 
 /** Centered "— WHO WE ARE —" eyebrow with gold rules either side. */
-function RuledEyebrow({ children }: { children: React.ReactNode }) {
+function RuledEyebrow({ children, color }: { children: React.ReactNode; color?: string }) {
   return (
-    <p className="eyebrow flex items-center justify-center gap-4">
+    <p className="eyebrow flex items-center justify-center gap-4" style={color ? { color } : undefined}>
       <span aria-hidden="true" className="h-px w-10 bg-gold/70 sm:w-20" />
       {children}
       <span aria-hidden="true" className="h-px w-10 bg-gold/70 sm:w-20" />
@@ -44,7 +44,7 @@ function LeaderSocials({ leader, center = false }: { leader: PublicLeader; cente
   const links = leaderSocials(leader);
   if (!links.length) return null;
   return (
-    <ul className={`mt-5 flex gap-2.5 ${center ? 'justify-center' : ''}`}>
+    <ul className={`mt-4 flex gap-2 ${center ? 'justify-center' : ''}`}>
       {links.map((link) => (
         <li key={link.kind}>
           <a
@@ -52,7 +52,7 @@ function LeaderSocials({ leader, center = false }: { leader: PublicLeader; cente
             aria-label={link.label}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/70 text-gold-light transition hover:bg-gold hover:text-forest-900"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-gold-ink transition hover:border-gold-ink hover:bg-gold-ink hover:text-white"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-[18px] w-[18px]" aria-hidden="true">
               {socialPaths[link.kind]}
@@ -71,42 +71,42 @@ function LeaderCard({ leader, compact = false }: { leader: PublicLeader; compact
   // keeps only the bio and links (name and role stay for screen readers and search).
   if (hasPoster(leader)) {
     return (
-      <article className={`mx-auto flex w-full flex-col items-center text-center ${compact ? 'max-w-[340px]' : 'max-w-[440px]'}`}>
-        <div className={`relative w-full ${posterAspect(leader)} overflow-hidden rounded-[22px] border-2 border-gold/80 shadow-[0_0_50px_rgba(201,163,90,0.28)]`}>
+      <article className="group flex h-full flex-col text-center">
+        <div
+          className={`relative w-full ${posterAspect(leader)} overflow-hidden rounded-2xl bg-forest-900 shadow-[0_20px_45px_-22px_rgba(13,26,20,0.45)] ring-1 ring-ink/10 transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_28px_55px_-22px_rgba(13,26,20,0.5)]`}
+        >
           <Image
             src={leaderPhotoUrl(leader) as string}
             alt={`${leader.name}, ${leader.role}`}
             fill
-            sizes={compact ? '340px' : '(min-width: 900px) 440px, 90vw'}
+            sizes={compact ? '(min-width: 1024px) 270px, (min-width: 480px) 45vw, 320px' : '(min-width: 640px) 380px, 90vw'}
             className="object-cover"
           />
         </div>
         <h3 className="sr-only">{leader.name}</h3>
         <p className="sr-only">{leader.role}</p>
-        {bio ? <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-sand/85">{bio}</p> : null}
+        {bio ? (
+          <p className={`mx-auto mt-5 max-w-xs leading-relaxed text-ink/70 ${compact ? 'text-[14px]' : 'text-[15.5px]'}`}>{bio}</p>
+        ) : null}
         <LeaderSocials leader={leader} center />
       </article>
     );
   }
 
   return (
-    <article className="flex flex-col gap-6 sm:flex-row sm:items-center">
+    <article className="group flex h-full flex-col text-center">
       <GlowPhoto
         src={leaderPhotoUrl(leader)}
         alt={leader.name}
-        sizes={compact ? '180px' : '(min-width: 640px) 220px, 80vw'}
-        className={`aspect-[6/7] shrink-0 rounded-[26px] border-2 border-gold/80 shadow-[0_0_40px_rgba(201,163,90,0.25)] ${compact ? 'w-40 sm:w-44' : 'w-56 sm:w-52 lg:w-56'}`}
+        sizes={compact ? '270px' : '380px'}
+        className="aspect-[2/3] w-full rounded-2xl shadow-[0_20px_45px_-22px_rgba(13,26,20,0.45)] ring-1 ring-ink/10"
       />
-      <div className="min-w-0">
-        <span className="inline-block rounded-full bg-gold px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-forest-900">
-          {leader.role}
-        </span>
-        <h3 className={`font-display mt-3 font-light leading-tight tracking-[-0.02em] ${compact ? 'text-[28px]' : 'text-[clamp(26px,2.5vw,34px)]'}`}>
-          {leader.name}
-        </h3>
-        {bio ? <p className="mt-3 max-w-sm text-[16px] leading-relaxed text-sand/85">{bio}</p> : null}
-        <LeaderSocials leader={leader} />
-      </div>
+      <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-ink">{leader.role}</p>
+      <h3 className={`font-display mt-1.5 leading-tight tracking-[-0.01em] text-ink ${compact ? 'text-[22px]' : 'text-[28px]'}`}>
+        {leader.name}
+      </h3>
+      {bio ? <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-ink/70">{bio}</p> : null}
+      <LeaderSocials leader={leader} center />
     </article>
   );
 }
@@ -270,26 +270,19 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Leadership ───────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-forest-900 px-4 py-20 text-on-dark sm:px-6">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 100% 100%, rgba(201,163,90,0.22), transparent 35%), radial-gradient(circle at 0% 0%, rgba(201,163,90,0.12), transparent 30%)' }}
-        />
-        <div className="relative mx-auto max-w-6xl">
+      <section className="border-y border-ink/10 bg-white px-4 py-20 text-ink sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <RuledEyebrow>{label(t, 'Leadership')}</RuledEyebrow>
-            <h2 className="font-display mt-3 text-[clamp(38px,4.6vw,54px)] font-light leading-tight tracking-[-0.02em]">
-              {a.shepherdsA} <em className="italic text-gold-light">{a.shepherdsB}</em>
+            <RuledEyebrow color="var(--color-gold-ink)">{label(t, 'Leadership')}</RuledEyebrow>
+            <h2 className="font-display mt-3 text-[clamp(36px,4.4vw,52px)] font-light leading-tight tracking-[-0.02em]">
+              {a.shepherdsA} <em className="italic text-gold-ink">{a.shepherdsB}</em>
             </h2>
           </div>
 
           {pastors.length ? (
-            <ul className="mt-14 grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-0">
-              {pastors.map((leader, index) => (
-                <li
-                  key={leader.id}
-                  className={index % 2 === 1 ? 'min-[900px]:border-l min-[900px]:border-white/15 min-[900px]:pl-12' : 'min-[900px]:pr-12'}
-                >
+            <ul className={`mx-auto mt-14 grid gap-10 sm:gap-12 ${pastors.length > 1 ? 'max-w-3xl sm:grid-cols-2' : 'max-w-sm'}`}>
+              {pastors.map((leader) => (
+                <li key={leader.id} className="mx-auto w-full max-w-[380px]">
                   <LeaderCard leader={leader} />
                 </li>
               ))}
@@ -297,9 +290,13 @@ export default async function AboutPage() {
           ) : null}
 
           {team.length ? (
-            <div className="mt-16 border-t border-white/15 pt-12">
-              <p className="eyebrow text-center">{a.servingAlongside}</p>
-              <ul className={`mt-10 grid gap-10 ${team.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-xl'}`}>
+            <div className="mt-20">
+              <p className="flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink/55">
+                <span aria-hidden="true" className="h-px flex-1 bg-ink/10" />
+                {a.servingAlongside}
+                <span aria-hidden="true" className="h-px flex-1 bg-ink/10" />
+              </p>
+              <ul className="mx-auto mt-12 grid max-w-xs gap-x-6 gap-y-12 min-[480px]:max-w-2xl min-[480px]:grid-cols-2 lg:max-w-none lg:grid-cols-4">
                 {team.map((leader) => (
                   <li key={leader.id}>
                     <LeaderCard leader={leader} compact />

@@ -25,13 +25,13 @@ const bioFallbacks: Record<string, string> = {
   Kennedy:
     'A devoted servant of God, committed to teaching the Word and leading the church in worship and mission.',
   Sandra:
-    'Head of Finance, caring for the giving of God’s people with faithfulness and transparency.',
+    'Caring for the giving of God’s people with faithfulness and transparency.',
   'Sydney Ndugga':
-    'Head of Evangelism and Missions, carrying the gospel into neighborhoods and nations and following up new believers.',
+    'Carrying the gospel into neighborhoods and nations, and walking with every new believer.',
   'Grace Bagonza':
-    'Head of the Ushering and Protocol Department, making every person who walks through our doors feel welcomed and cared for.',
+    'Making everyone who walks through our doors feel welcomed and cared for.',
   'Derrick Bagonza':
-    'Head of Media, bringing every service and prayer gathering to members at home and around the world.',
+    'Bringing every service and prayer gathering to members at home and around the world.',
 };
 
 export type LeaderSocial = { kind: 'youtube' | 'tiktok' | 'whatsapp'; href: string; label: string };
@@ -41,6 +41,8 @@ const socialLinks: Record<string, LeaderSocial[]> = {
     { kind: 'youtube', href: church.youtube, label: `YouTube ${church.youtubeLabel}` },
     { kind: 'tiktok', href: church.tiktok, label: `TikTok ${church.tiktokLabel}` },
   ],
+  // Pastor Grace's links only; Mrs Grace Bagonza has none (most specific key wins).
+  'Grace Bagonza': [],
   Kennedy: [
     { kind: 'youtube', href: church.youtube, label: `YouTube ${church.youtubeLabel}` },
     { kind: 'whatsapp', href: church.whatsapp, label: 'WhatsApp the church' },
