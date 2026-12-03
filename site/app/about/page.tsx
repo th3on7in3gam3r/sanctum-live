@@ -296,7 +296,7 @@ export default async function AboutPage() {
                 {a.servingAlongside}
                 <span aria-hidden="true" className="h-px flex-1 bg-ink/10" />
               </p>
-              <ul className="mx-auto mt-12 grid max-w-xs gap-x-6 gap-y-12 min-[480px]:max-w-2xl min-[480px]:grid-cols-2 lg:max-w-none lg:grid-cols-4">
+              <ul className={`mx-auto mt-12 grid max-w-xs gap-x-6 gap-y-12 min-[480px]:max-w-2xl min-[480px]:grid-cols-2 ${team.length % 3 === 0 && team.length % 4 !== 0 ? 'lg:mx-auto lg:max-w-5xl lg:grid-cols-3 lg:gap-x-10' : 'lg:max-w-none lg:grid-cols-4'}`}>
                 {team.map((leader) => (
                   <li key={leader.id}>
                     <LeaderCard leader={leader} compact />

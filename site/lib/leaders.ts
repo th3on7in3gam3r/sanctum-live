@@ -12,11 +12,17 @@ type Poster = { src: string; /** Tailwind aspect class matching the artwork, so 
  */
 const officialPortraits: Record<string, Poster> = {
   Grace: { src: '/leader-grace-poster.jpg', aspect: 'aspect-[1199/1312]' },
-  Kennedy: { src: '/leader-kennedy-apostle-poster.jpg', aspect: 'aspect-[1199/1312]' },
+  Kennedy: { src: '/leader-kennedy-apostle-poster-2.jpg', aspect: 'aspect-[1199/1312]' },
   Sandra: { src: '/leader-sandra-poster-2.jpg', aspect: 'aspect-[2/3]' },
   'Sydney Ndugga': { src: '/leader-sydney-poster.jpg', aspect: 'aspect-[2/3]' },
   'Grace Bagonza': { src: '/leader-grace-bagonza-poster.jpg', aspect: 'aspect-[2/3]' },
   'Derrick Bagonza': { src: '/leader-derrick-poster-2.jpg', aspect: 'aspect-[2/3]' },
+  // Canaan's department list spells these "Andrew Lian" and "Mrs. Zaake Lillian", so both spellings match.
+  'Andrew Liam': { src: '/leader-andrew-poster.jpg', aspect: 'aspect-[2/3]' },
+  'Andrew Lian': { src: '/leader-andrew-poster.jpg', aspect: 'aspect-[2/3]' },
+  Serumaga: { src: '/leader-lilian-poster.jpg', aspect: 'aspect-[2/3]' },
+  Zake: { src: '/leader-lilian-poster.jpg', aspect: 'aspect-[2/3]' },
+  Zaake: { src: '/leader-lilian-poster.jpg', aspect: 'aspect-[2/3]' },
 };
 
 const bioFallbacks: Record<string, string> = {
@@ -32,6 +38,11 @@ const bioFallbacks: Record<string, string> = {
     'Making everyone who walks through our doors feel welcomed and cared for.',
   'Derrick Bagonza':
     'Bringing every service and prayer gathering to members at home and around the world.',
+  'Andrew Liam': 'Making sure every word, song and prayer is clearly heard and beautifully seen.',
+  'Andrew Lian': 'Making sure every word, song and prayer is clearly heard and beautifully seen.',
+  Serumaga: 'Supporting our pastors’ ministry and members around the world with care and order.',
+  Zake: 'Supporting our pastors’ ministry and members around the world with care and order.',
+  Zaake: 'Supporting our pastors’ ministry and members around the world with care and order.',
 };
 
 export type LeaderSocial = { kind: 'youtube' | 'tiktok' | 'whatsapp'; href: string; label: string };
@@ -57,6 +68,8 @@ const builtInLeaders: PublicLeader[] = [
   { id: 'builtin-sydney', name: 'Sydney Ndugga', role: 'Head, Evangelism and Missions', photoUrl: null, bio: null, sortOrder: 51 },
   { id: 'builtin-grace-bagonza', name: 'Mrs Grace Bagonza', role: 'Head of Ushering and Protocol', photoUrl: null, bio: null, sortOrder: 52 },
   { id: 'builtin-derrick', name: 'Bagonza Derrick', role: 'Head of Media', photoUrl: null, bio: null, sortOrder: 53 },
+  { id: 'builtin-andrew', name: 'Andrew Liam', role: 'Head of Sound and Lighting', photoUrl: null, bio: null, sortOrder: 54 },
+  { id: 'builtin-lilian', name: 'Lilian Serumaga-Zake', role: 'Pastoral PA, International', photoUrl: null, bio: null, sortOrder: 55 },
 ];
 
 /** Which built-in leader each name belongs to (same word-by-word rule as the posters). */
@@ -67,6 +80,11 @@ const builtInKeys: Record<string, string> = {
   'Sydney Ndugga': 'builtin-sydney',
   'Grace Bagonza': 'builtin-grace-bagonza',
   'Derrick Bagonza': 'builtin-derrick',
+  'Andrew Liam': 'builtin-andrew',
+  'Andrew Lian': 'builtin-andrew',
+  Serumaga: 'builtin-lilian',
+  Zake: 'builtin-lilian',
+  Zaake: 'builtin-lilian',
 };
 
 /**
@@ -129,5 +147,6 @@ export function withBuiltInLeaders(cmsLeaders: PublicLeader[]) {
 }
 
 export function isPastor(leader: Pick<PublicLeader, 'role' | 'name'>) {
-  return /pastor|apostle/i.test(leader.role) || /^(Pastor|Apostle)\b/i.test(leader.name);
+  // \b keeps "Pastoral PA" in the team, not with the pastors.
+  return /\bpastor\b|\bapostle\b/i.test(leader.role) || /^(Pastor|Apostle)\b/i.test(leader.name);
 }
