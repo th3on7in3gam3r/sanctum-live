@@ -16,7 +16,7 @@ const officialPortraits: Record<string, Poster> = {
   Sandra: { src: '/leader-sandra-poster-2.jpg', aspect: 'aspect-[2/3]' },
   'Sydney Ndugga': { src: '/leader-sydney-poster.jpg', aspect: 'aspect-[2/3]' },
   'Grace Bagonza': { src: '/leader-grace-bagonza-poster.jpg', aspect: 'aspect-[2/3]' },
-  'Derrick Bagonza': { src: '/leader-derrick-poster.jpg', aspect: 'aspect-[2/3]' },
+  'Derrick Bagonza': { src: '/leader-derrick-poster-2.jpg', aspect: 'aspect-[2/3]' },
 };
 
 const bioFallbacks: Record<string, string> = {
@@ -54,7 +54,7 @@ const builtInLeaders: PublicLeader[] = [
   { id: 'builtin-sandra', name: 'Sandra Namuswe', role: 'Head of Finance', photoUrl: null, bio: null, sortOrder: 50 },
   { id: 'builtin-sydney', name: 'Sydney Ndugga', role: 'Head, Evangelism and Missions', photoUrl: null, bio: null, sortOrder: 51 },
   { id: 'builtin-grace-bagonza', name: 'Mrs Grace Bagonza', role: 'Head of Ushering and Protocol', photoUrl: null, bio: null, sortOrder: 52 },
-  { id: 'builtin-derrick', name: 'Bagonza Derrick', role: 'Head, Media', photoUrl: null, bio: null, sortOrder: 53 },
+  { id: 'builtin-derrick', name: 'Bagonza Derrick', role: 'Head of Media', photoUrl: null, bio: null, sortOrder: 53 },
 ];
 
 /** Which built-in leader each name belongs to (same word-by-word rule as the posters). */
