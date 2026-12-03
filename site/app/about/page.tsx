@@ -14,7 +14,7 @@ import {
 } from '@/components/page/AboutArt';
 import { getPage, listLeaders, type PublicLeader } from '@/lib/api';
 import { prayerJoinUrl } from '@/lib/env';
-import { hasPoster, isPastor, leaderBio, leaderPhotoUrl, leaderSocials, withBuiltInLeaders, type LeaderSocial } from '@/lib/leaders';
+import { hasPoster, posterAspect, isPastor, leaderBio, leaderPhotoUrl, leaderSocials, withBuiltInLeaders, type LeaderSocial } from '@/lib/leaders';
 import { firstParagraph, headingPairs } from '@/lib/pages';
 import { getDictionary } from '@/lib/locale';
 import { label } from '@/lib/i18n';
@@ -72,7 +72,7 @@ function LeaderCard({ leader, compact = false }: { leader: PublicLeader; compact
   if (hasPoster(leader)) {
     return (
       <article className={`mx-auto flex w-full flex-col items-center text-center ${compact ? 'max-w-[340px]' : 'max-w-[440px]'}`}>
-        <div className="relative aspect-[1199/1312] w-full overflow-hidden rounded-[22px] border-2 border-gold/80 shadow-[0_0_50px_rgba(201,163,90,0.28)]">
+        <div className={`relative w-full ${posterAspect(leader)} overflow-hidden rounded-[22px] border-2 border-gold/80 shadow-[0_0_50px_rgba(201,163,90,0.28)]`}>
           <Image
             src={leaderPhotoUrl(leader) as string}
             alt={`${leader.name}, ${leader.role}`}
@@ -299,7 +299,7 @@ export default async function AboutPage() {
           {team.length ? (
             <div className="mt-16 border-t border-white/15 pt-12">
               <p className="eyebrow text-center">{a.servingAlongside}</p>
-              <ul className={`mt-10 grid gap-10 ${team.length > 1 ? 'min-[900px]:grid-cols-2' : 'mx-auto max-w-xl'}`}>
+              <ul className={`mt-10 grid gap-10 ${team.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-xl'}`}>
                 {team.map((leader) => (
                   <li key={leader.id}>
                     <LeaderCard leader={leader} compact />

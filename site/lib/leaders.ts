@@ -1,15 +1,22 @@
 import type { PublicLeader } from '@/lib/api';
 import { church } from '@/lib/church';
 
+type Poster = { src: string; /** Tailwind aspect class matching the artwork, so nothing is cropped. */ aspect: string };
+
 /**
  * Official leadership posters supplied by the church (name and title are part of the artwork).
  * These win over a photo uploaded in Canaan, so the site always shows the approved picture.
  * To let Canaan's photo show again for someone, remove their line here.
+ * Keys are matched word by word against the leader's name; the key with the most matching words wins
+ * (so "Grace Bagonza" beats "Grace" for Mrs Grace Bagonza).
  */
-const officialPortraits: Record<string, string> = {
-  Grace: '/leader-grace-poster.jpg',
-  Kennedy: '/leader-kennedy-apostle-poster.jpg',
-  Sandra: '/leader-sandra-poster.jpg',
+const officialPortraits: Record<string, Poster> = {
+  Grace: { src: '/leader-grace-poster.jpg', aspect: 'aspect-[1199/1312]' },
+  Kennedy: { src: '/leader-kennedy-apostle-poster.jpg', aspect: 'aspect-[1199/1312]' },
+  Sandra: { src: '/leader-sandra-poster-2.jpg', aspect: 'aspect-[2/3]' },
+  'Sydney Ndugga': { src: '/leader-sydney-poster.jpg', aspect: 'aspect-[2/3]' },
+  'Grace Bagonza': { src: '/leader-grace-bagonza-poster.jpg', aspect: 'aspect-[2/3]' },
+  'Derrick Bagonza': { src: '/leader-derrick-poster.jpg', aspect: 'aspect-[2/3]' },
 };
 
 const bioFallbacks: Record<string, string> = {
@@ -18,7 +25,13 @@ const bioFallbacks: Record<string, string> = {
   Kennedy:
     'A devoted servant of God, committed to teaching the Word and leading the church in worship and mission.',
   Sandra:
-    'Leads the Finance and Treasury Department, caring for the giving of God’s people with faithfulness and transparency.',
+    'Head of Finance, caring for the giving of God’s people with faithfulness and transparency.',
+  'Sydney Ndugga':
+    'Head of Evangelism and Missions, carrying the gospel into neighborhoods and nations and following up new believers.',
+  'Grace Bagonza':
+    'Head of the Ushering and Protocol Department, making every person who walks through our doors feel welcomed and cared for.',
+  'Derrick Bagonza':
+    'Head of Media, bringing every service and prayer gathering to members at home and around the world.',
 };
 
 export type LeaderSocial = { kind: 'youtube' | 'tiktok' | 'whatsapp'; href: string; label: string };
@@ -38,8 +51,21 @@ const socialLinks: Record<string, LeaderSocial[]> = {
 const builtInLeaders: PublicLeader[] = [
   { id: 'builtin-grace', name: 'Pastor Grace Hiire', role: 'Senior Pastor', photoUrl: null, bio: null, sortOrder: 1 },
   { id: 'builtin-kennedy', name: 'Apostle Kennedy Hiire', role: 'Apostle', photoUrl: null, bio: null, sortOrder: 2 },
-  { id: 'builtin-sandra', name: 'Sandra Namuswe', role: 'Finance & Treasury', photoUrl: null, bio: null, sortOrder: 50 },
+  { id: 'builtin-sandra', name: 'Sandra Namuswe', role: 'Head of Finance', photoUrl: null, bio: null, sortOrder: 50 },
+  { id: 'builtin-sydney', name: 'Sydney Ndugga', role: 'Head, Evangelism and Missions', photoUrl: null, bio: null, sortOrder: 51 },
+  { id: 'builtin-grace-bagonza', name: 'Mrs Grace Bagonza', role: 'Head of Ushering and Protocol', photoUrl: null, bio: null, sortOrder: 52 },
+  { id: 'builtin-derrick', name: 'Bagonza Derrick', role: 'Head, Media', photoUrl: null, bio: null, sortOrder: 53 },
 ];
+
+/** Which built-in leader each name belongs to (same word-by-word rule as the posters). */
+const builtInKeys: Record<string, string> = {
+  Grace: 'builtin-grace',
+  Kennedy: 'builtin-kennedy',
+  Sandra: 'builtin-sandra',
+  'Sydney Ndugga': 'builtin-sydney',
+  'Grace Bagonza': 'builtin-grace-bagonza',
+  'Derrick Bagonza': 'builtin-derrick',
+};
 
 /**
  * Correct titles the church has confirmed, applied over whatever Canaan has stored
@@ -49,15 +75,28 @@ const titleCorrections: Record<string, { name: string; role: string; fixBio: [Re
   Kennedy: { name: 'Apostle Kennedy Hiire', role: 'Apostle', fixBio: [/\bPastor Kennedy\b/g, 'Apostle Kennedy'] },
 };
 
+const words = (text: string) => text.toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+
+/** Every word of the key must appear in the name (any order); the most specific matching key wins. */
 function match<T>(name: string, table: Record<string, T>): T | undefined {
+  const nameWords = new Set(words(name));
+  let best: { size: number; value: T } | undefined;
   for (const [key, value] of Object.entries(table)) {
-    if (name.includes(key)) return value;
+    const keyWords = words(key);
+    if (keyWords.every((word) => nameWords.has(word)) && (!best || keyWords.length > best.size)) {
+      best = { size: keyWords.length, value };
+    }
   }
-  return undefined;
+  return best?.value;
 }
 
 export function leaderPhotoUrl(leader: Pick<PublicLeader, 'name' | 'photoUrl'>) {
-  return match(leader.name, officialPortraits) || leader.photoUrl || null;
+  return match(leader.name, officialPortraits)?.src || leader.photoUrl || null;
+}
+
+/** Aspect class for a leader's poster (falls back to the original poster shape). */
+export function posterAspect(leader: Pick<PublicLeader, 'name'>) {
+  return match(leader.name, officialPortraits)?.aspect || 'aspect-[1199/1312]';
 }
 
 /** True when the photo is a church poster that already shows the name and title. */
@@ -82,10 +121,8 @@ function correctTitle(leader: PublicLeader): PublicLeader {
 /** Canaan's list, plus any built-in leader it doesn't have yet (matched by first name). */
 export function withBuiltInLeaders(cmsLeaders: PublicLeader[]) {
   const leaders = cmsLeaders.map(correctTitle);
-  const firstName = (name: string) => name.replace(/^(Pastor|Ps\.?|Pr\.?|Apostle)\s+/i, '').split(/\s+/)[0];
-  const missing = builtInLeaders.filter(
-    (fallback) => !leaders.some((leader) => leader.name.includes(firstName(fallback.name))),
-  );
+  const present = new Set(leaders.map((leader) => match(leader.name, builtInKeys)).filter(Boolean));
+  const missing = builtInLeaders.filter((fallback) => !present.has(fallback.id));
   return [...leaders, ...missing].sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
