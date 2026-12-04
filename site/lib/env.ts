@@ -18,7 +18,7 @@ export function siteEnv(): SiteEnv {
     apiUrl: trimSlash(process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001'),
     orgSlug: process.env.ORG_SLUG || 'promised-land-christian-center',
     revalidateSecret,
-    sanctumAppUrl: trimSlash(process.env.SANCTUM_APP_URL || 'https://prayer.plccone.org'),
+    sanctumAppUrl: trimSlash(process.env.SANCTUM_APP_URL || 'https://plcc-sanctum.onrender.com'),
     prayerRoomSlug: process.env.PRAYER_ROOM_SLUG || 'promised-land-christian-center',
     siteUrl: trimSlash(process.env.SITE_URL || 'http://127.0.0.1:3002'),
   };
@@ -27,7 +27,7 @@ export function siteEnv(): SiteEnv {
 /** PLCC ONE: one sign-in for PLCC Chat, Vault, Connect and Tithe. */
 export function plccOneUrl() {
   // Always the sign-in page: the bare address redirects to this website.
-  const base = trimSlash(process.env.PLCC_ONE_URL || 'https://app.plccone.org');
+  const base = trimSlash(process.env.PLCC_ONE_URL || 'https://one.plccone.org');
   return base.includes('#') ? base : `${base}/#/login`;
 }
 

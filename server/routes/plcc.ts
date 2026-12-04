@@ -17,7 +17,7 @@ import {
 } from '../repositories/index.ts';
 
 function canaanOrigin() {
-  return String(process.env.PLCC_API_ORIGIN || 'https://app.plccone.org').replace(/\/+$/, '');
+  return String(process.env.PLCC_API_ORIGIN || 'https://one.plccone.org').replace(/\/+$/, '');
 }
 
 export interface JordanRoomCount {
