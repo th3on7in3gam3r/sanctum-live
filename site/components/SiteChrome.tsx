@@ -269,7 +269,7 @@ function BookingBand({ t }: { t: Dict }) {
   const message = fill(t.footer.bookMessage, { church: church.name, service: services[pick] || services[0] });
   const whatsapp = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
   const serviceKeys = ['baptism', 'dedication', 'wedding', 'counseling', 'other'];
-  const tribesOrigin = (process.env.NEXT_PUBLIC_TRIBES_ORIGIN || 'https://plcc-connect.vercel.app').replace(/\/$/, '');
+  const tribesOrigin = (process.env.NEXT_PUBLIC_TRIBES_ORIGIN || 'https://tribes.plccone.org').replace(/\/$/, '');
   const officeUrl = `${tribesOrigin}/pastors-office?service=${serviceKeys[pick] || 'other'}`;
   return (
     <section aria-labelledby="book-title" className="border-b border-white/10 px-4 py-14 sm:px-6 sm:py-20" id="book">

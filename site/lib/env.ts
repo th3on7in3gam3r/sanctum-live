@@ -26,8 +26,8 @@ export function siteEnv(): SiteEnv {
 
 /** PLCC ONE: one sign-in for PLCC Chat, Vault, Connect and Tithe. */
 export function plccOneUrl() {
-  // Always the sign-in page: the bare address redirects to this website.
-  const base = trimSlash(process.env.PLCC_ONE_URL || 'https://plcc-opal.vercel.app');
+  // Always the sign-in page, so members land on PLCC ONE sign-in.
+  const base = trimSlash(process.env.PLCC_ONE_URL || 'https://one.plccone.org');
   return base.includes('#') ? base : `${base}/#/login`;
 }
 
@@ -37,7 +37,7 @@ export function plccOneUrl() {
  * gatherings: sanctumPrayerUrl(), or set LIVE_PRAYER_URL to point everything there.
  */
 export function jordanOrigin() {
-  return trimSlash(process.env.JORDAN_APP_URL || 'https://plcc-chat.vercel.app');
+  return trimSlash(process.env.JORDAN_APP_URL || 'https://kalink.plccone.org');
 }
 
 /** A Jordan room; a live one opens with its one-tap Join card. */

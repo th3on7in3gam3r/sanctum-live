@@ -232,7 +232,7 @@ export async function getLive(): Promise<PublicLive | null> {
 export type JordanRoom = { id: string; name: string; live: boolean };
 
 async function fetchJordanLive(rooms: boolean): Promise<{ live: boolean; rooms: JordanRoom[] }> {
-  const origin = (process.env.PLCC_API_ORIGIN || 'https://plcc-opal.vercel.app').replace(/\/+$/, '');
+  const origin = (process.env.PLCC_API_ORIGIN || 'https://one.plccone.org').replace(/\/+$/, '');
   try {
     const response = await fetch(`${origin}/api/vault?resource=live-prayer${rooms ? '&rooms=1' : ''}`, {
       next: { revalidate: 20 },
