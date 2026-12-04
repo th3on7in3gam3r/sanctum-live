@@ -26,7 +26,7 @@ export function siteEnv(): SiteEnv {
 
 /** PLCC ONE: one sign-in for PLCC Chat, Vault, Connect and Tithe. */
 export function plccOneUrl() {
-  // Always the sign-in page: the bare address redirects to this website.
+  // Always the sign-in page, so members land on PLCC ONE sign-in.
   const base = trimSlash(process.env.PLCC_ONE_URL || 'https://one.plccone.org');
   return base.includes('#') ? base : `${base}/#/login`;
 }
