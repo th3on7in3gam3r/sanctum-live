@@ -3,8 +3,8 @@ const trim = (value: string) => value.replace(/\/+$/, '');
 
 const env = import.meta.env as Record<string, string | undefined>;
 
-export const PLCC_ONE_ORIGIN = trim(env.VITE_PLCC_ONE_URL || 'https://plcc-opal.vercel.app');
-export const JORDAN_ORIGIN = trim(env.VITE_JORDAN_URL || 'https://plcc-chat.vercel.app');
+export const PLCC_ONE_ORIGIN = trim(env.VITE_PLCC_ONE_URL || 'https://app.plccone.org');
+export const JORDAN_ORIGIN = trim(env.VITE_JORDAN_URL || 'https://kalink.plccone.org');
 
 export const PLCC_ONE_URL = `${PLCC_ONE_ORIGIN}/#/launcher`;
 

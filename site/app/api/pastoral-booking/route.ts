@@ -3,7 +3,7 @@
  * The browser talks to this site only; this server forwards to Canaan, passing the
  * visitor's address so Canaan can slow down floods.
  */
-const origin = () => (process.env.PLCC_API_ORIGIN || 'https://plcc-opal.vercel.app').replace(/\/+$/, '');
+const origin = () => (process.env.PLCC_API_ORIGIN || 'https://app.plccone.org').replace(/\/+$/, '');
 const target = () => `${origin()}/api/vault?resource=pastors-office-website`;
 const noStore = { 'Cache-Control': 'no-store' };
 

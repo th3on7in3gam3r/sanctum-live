@@ -18,7 +18,7 @@ export function siteEnv(): SiteEnv {
     apiUrl: trimSlash(process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001'),
     orgSlug: process.env.ORG_SLUG || 'promised-land-christian-center',
     revalidateSecret,
-    sanctumAppUrl: trimSlash(process.env.SANCTUM_APP_URL || 'https://plcc-sanctum.onrender.com'),
+    sanctumAppUrl: trimSlash(process.env.SANCTUM_APP_URL || 'https://prayer.plccone.org'),
     prayerRoomSlug: process.env.PRAYER_ROOM_SLUG || 'promised-land-christian-center',
     siteUrl: trimSlash(process.env.SITE_URL || 'http://127.0.0.1:3002'),
   };
@@ -27,7 +27,7 @@ export function siteEnv(): SiteEnv {
 /** PLCC ONE: one sign-in for PLCC Chat, Vault, Connect and Tithe. */
 export function plccOneUrl() {
   // Always the sign-in page: the bare address redirects to this website.
-  const base = trimSlash(process.env.PLCC_ONE_URL || 'https://plcc-opal.vercel.app');
+  const base = trimSlash(process.env.PLCC_ONE_URL || 'https://app.plccone.org');
   return base.includes('#') ? base : `${base}/#/login`;
 }
 
@@ -37,7 +37,7 @@ export function plccOneUrl() {
  * gatherings: sanctumPrayerUrl(), or set LIVE_PRAYER_URL to point everything there.
  */
 export function jordanOrigin() {
-  return trimSlash(process.env.JORDAN_APP_URL || 'https://plcc-chat.vercel.app');
+  return trimSlash(process.env.JORDAN_APP_URL || 'https://kalink.plccone.org');
 }
 
 /** A Jordan room; a live one opens with its one-tap Join card. */

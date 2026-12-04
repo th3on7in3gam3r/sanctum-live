@@ -45,8 +45,8 @@ const STORAGE = {
   verses: 'plcc_bible_verses_v1',
 };
 /** The church's chat (Ka Link; "Jordan" in older code) and community feed (Tribes). */
-const JORDAN_ORIGIN = (process.env.NEXT_PUBLIC_JORDAN_ORIGIN || 'https://plcc-chat.vercel.app').replace(/\/+$/, '');
-const TRIBES_ORIGIN = (process.env.NEXT_PUBLIC_TRIBES_ORIGIN || 'https://plcc-connect.vercel.app').replace(/\/+$/, '');
+const JORDAN_ORIGIN = (process.env.NEXT_PUBLIC_JORDAN_ORIGIN || 'https://kalink.plccone.org').replace(/\/+$/, '');
+const TRIBES_ORIGIN = (process.env.NEXT_PUBLIC_TRIBES_ORIGIN || 'https://tribes.plccone.org').replace(/\/+$/, '');
 type Passage = { t: string; b: string; c: number; from: number; to: number };
 export type SavedVerse = Passage & { ref: string; tLabel: string; text: string; savedAt: string };
 const passageQuery = (p: Passage) => `t=${encodeURIComponent(p.t)}&b=${p.b}&c=${p.c}&v=${p.from}${p.to > p.from ? `-${p.to}` : ''}`;

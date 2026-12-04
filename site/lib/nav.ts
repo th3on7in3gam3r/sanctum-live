@@ -27,7 +27,7 @@ export function footerNav(prayerUrl: string, oneUrl?: string) {
       { label: 'Live prayer', href: prayerUrl },
       ...(oneUrl ? [{ label: 'PLCC ONE', href: oneUrl }] : []),
       { label: 'Ka Links', href: '/huddles' },
-      { label: 'Give', href: 'https://plcc-tithe.vercel.app/' },
+      { label: 'Give', href: 'https://give.plccone.org/' },
       { label: 'Events', href: '/events' },
     ],
     explore: [
