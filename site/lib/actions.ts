@@ -3,6 +3,7 @@
 import { eventRsvpSchema, visitorCardSchema } from '@shared/validations/cms.ts';
 import { idleFormState, postPublic, type FormState } from './form';
 import { normalizePhone } from './phone';
+import { churchProgramTopic } from './churchPrograms';
 import { getDictionary } from './locale';
 
 function text(formData: FormData, name: string) {
@@ -15,11 +16,13 @@ export async function submitVisitor(_prev: FormState = idleFormState, formData: 
   const { t } = await getDictionary();
   const phone = normalizePhone(text(formData, 'phone'), text(formData, 'phoneCountry'));
   const phoneError = phone.ok ? null : text(formData, 'phone').trim() ? t.form.phoneInvalid : t.form.phoneRequired;
+  const topic = text(formData, 'source') === 'CONTACT' ? churchProgramTopic(text(formData, 'topic')) : null;
+  const message = text(formData, 'message').trim();
   const parsed = visitorCardSchema.safeParse({
     name: text(formData, 'name'),
     phone: phone.ok ? phone.e164 : text(formData, 'phone'),
     email: text(formData, 'email'),
-    message: text(formData, 'message'),
+    message: topic && message ? `${topic} — ${message}` : message,
     service: text(formData, 'service'),
     source: text(formData, 'source'),
     company: '',
@@ -32,6 +35,7 @@ export async function submitVisitor(_prev: FormState = idleFormState, formData: 
       if (!fieldErrors[key]) fieldErrors[key] = issue.message;
     }
   }
+  if (topic && !message) fieldErrors.message = t.form.messageRequired;
   if (phoneError) fieldErrors.phone = phoneError;
   if (Object.keys(fieldErrors).length) {
     return { status: 'error', message: t.form.review, fieldErrors };
