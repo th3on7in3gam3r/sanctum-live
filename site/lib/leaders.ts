@@ -28,6 +28,8 @@ const officialPortraits: Record<string, Poster> = {
 };
 
 const bioFallbacks: Record<string, string> = {
+  'Joy Namayanja': 'Supporting the day-to-day work of the church and helping its ministries stay organized.',
+  'Faith Karungi': 'Leading the intercession team in prayer for the church, its families, and the wider community.',
   Grace:
     'A woman of deep faith and prayer, passionate about seeing lives transformed by the gospel of Christ.',
   Kennedy:
