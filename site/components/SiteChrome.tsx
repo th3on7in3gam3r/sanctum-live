@@ -164,7 +164,7 @@ export function SiteChrome({ children, locale, t, offer = [], prayerUrl, oneUrl,
       <main id="content">{children}</main>
       <LanguageOffer offer={offer} />
       <footer className="bg-footer text-on-dark">
-        <BookingBand t={t} />
+        {path !== '/leadership' && <BookingBand t={t} />}
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* Brand + follow / language: one tidy row on desktop */}
           <div className="flex flex-col gap-6 border-b border-white/10 py-10 lg:flex-row lg:items-center lg:justify-between">
