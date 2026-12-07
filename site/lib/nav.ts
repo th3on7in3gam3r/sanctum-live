@@ -32,6 +32,7 @@ export function footerNav(prayerUrl: string, oneUrl?: string) {
     ],
     explore: [
       { label: 'About', href: '/about' },
+      { label: 'Church Programs', href: '/about#church-programs' },
       { label: 'Join a Ministry', href: '/ministries' },
       { label: 'Messages', href: '/sermons' },
       { label: 'Bible', href: '/bible' },
