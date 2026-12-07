@@ -290,6 +290,12 @@ export default async function AboutPage() {
             </ul>
           ) : null}
 
+          <div className="mt-10 flex justify-center">
+            <Link href="/leadership" className="site-button gap-2 bg-forest-900 px-6 text-on-dark hover:bg-forest-900/90">
+              {a.meetPastorApostle} <ArrowIcon className="h-4 w-4" />
+            </Link>
+          </div>
+
           <div className="mx-auto mt-12 max-w-3xl space-y-4">
             {pastoralBiographies.map(({ name, role, sections }) => (
               <details key={name} className="rounded-2xl border border-ink/10 bg-white text-left">
