@@ -1,4 +1,5 @@
 import { JsonLd } from '@/components/JsonLd';
+import { ChurchPrograms } from '@/components/home/ChurchPrograms';
 import { Hero } from '@/components/home/Hero';
 import { MessageAndEvents } from '@/components/home/MessageAndEvents';
 import { OneBand } from '@/components/home/OneBand';
@@ -73,6 +74,7 @@ export default async function HomePage() {
       {home.scripture ? <Scripture scripture={home.scripture} /> : null}
       <Story t={t} />
       <OneBand oneUrl={oneUrl} prayerUrl={prayerJoinUrl()} t={t} />
+      <ChurchPrograms locale={locale} />
       <PhotoStrip photos={photos} />
       <MessageAndEvents sermon={latest} events={events.slice(0, 3)} t={t} />
       <PlanVisit points={home.visit} image={home.hero} t={t} />
