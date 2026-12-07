@@ -23,6 +23,8 @@ const officialPortraits: Record<string, Poster> = {
   Serumaga: { src: '/leader-lilian-poster.jpg', aspect: 'aspect-[2/3]' },
   Zake: { src: '/leader-lilian-poster.jpg', aspect: 'aspect-[2/3]' },
   Zaake: { src: '/leader-lilian-poster.jpg', aspect: 'aspect-[2/3]' },
+  'Joy Namayanja': { src: '/leader-joy-namayanja-poster.webp', aspect: 'aspect-[2/3]' },
+  'Faith Karungi': { src: '/leader-faith-karungi-poster.webp', aspect: 'aspect-[2/3]' },
 };
 
 const bioFallbacks: Record<string, string> = {
@@ -70,6 +72,8 @@ const builtInLeaders: PublicLeader[] = [
   { id: 'builtin-derrick', name: 'Bagonza Derrick', role: 'Head of Media', photoUrl: null, bio: null, sortOrder: 53 },
   { id: 'builtin-andrew', name: 'Andrew Liam', role: 'Head of Sound and Lighting', photoUrl: null, bio: null, sortOrder: 54 },
   { id: 'builtin-lilian', name: 'Lilian Serumaga-Zake', role: 'Pastoral PA, International', photoUrl: null, bio: null, sortOrder: 55 },
+  { id: 'builtin-joy', name: 'Joy Namayanja', role: 'Church Administration', photoUrl: null, bio: null, sortOrder: 56 },
+  { id: 'builtin-faith', name: 'Faith Karungi', role: 'Head of Intercession', photoUrl: null, bio: null, sortOrder: 57 },
 ];
 
 /** Which built-in leader each name belongs to (same word-by-word rule as the posters). */
@@ -85,6 +89,8 @@ const builtInKeys: Record<string, string> = {
   Serumaga: 'builtin-lilian',
   Zake: 'builtin-lilian',
   Zaake: 'builtin-lilian',
+  'Joy Namayanja': 'builtin-joy',
+  'Faith Karungi': 'builtin-faith',
 };
 
 /**
