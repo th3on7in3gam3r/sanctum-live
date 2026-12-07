@@ -17,17 +17,17 @@ export const churchPrograms = {
     sponsorship: {
       title: 'Child Sponsorship Program',
       description: 'Ask the church how sponsorship works and how you can support a child through the program.',
-      action: 'Ask about sponsorship',
+      action: 'Explore sponsorship',
     },
     building: {
       title: 'Church Building Project',
       description: 'Ask about the building plans, the latest progress, and ways to support the project.',
-      action: 'Ask about the project',
+      action: 'Explore the project',
     },
     activities: {
       title: 'Church Community Activities',
       description: 'Find upcoming gatherings, church events, and opportunities to take part in community life.',
-      action: 'See upcoming events',
+      action: 'Explore community activities',
     },
   },
   lg: {
@@ -35,17 +35,17 @@ export const churchPrograms = {
     sponsorship: {
       title: 'Enteekateeka y’Okuyamba Abaana',
       description: 'Buuza ekkanisa engeri enteekateeka eno gy’ekolamu n’engeri gy’oyinza okuyamba omwana.',
-      action: 'Buuza ku kuyamba abaana',
+      action: 'Manya ebisingawo ku kuyamba abaana',
     },
     building: {
       title: 'Omulimu gw’Okuzimba Ekkanisa',
       description: 'Buuza ku nteekateeka y’okuzimba, omulimu we gutuuse n’engeri gy’oyinza okuyamba.',
-      action: 'Buuza ku mulimu gw’okuzimba',
+      action: 'Manya ebisingawo ku kuzimba',
     },
     activities: {
       title: 'Emirimu gy’Ab’ekkanisa',
       description: 'Laba enkuŋŋaana n’emikolo egijja, n’engeri gy’oyinza okubyenyigiramu.',
-      action: 'Laba emikolo egijja',
+      action: 'Laba emirimu gy’ab’ekkanisa',
     },
   },
   sw: {
@@ -53,17 +53,17 @@ export const churchPrograms = {
     sponsorship: {
       title: 'Mpango wa Ufadhili wa Watoto',
       description: 'Uliza kanisa jinsi mpango huu unavyofanya kazi na jinsi unavyoweza kumsaidia mtoto.',
-      action: 'Uliza kuhusu ufadhili',
+      action: 'Soma kuhusu ufadhili',
     },
     building: {
       title: 'Mradi wa Ujenzi wa Kanisa',
       description: 'Uliza kuhusu mipango ya ujenzi, maendeleo ya mradi na jinsi unavyoweza kusaidia.',
-      action: 'Uliza kuhusu mradi',
+      action: 'Soma kuhusu mradi',
     },
     activities: {
       title: 'Shughuli za Jumuiya ya Kanisa',
       description: 'Tazama mikutano na matukio yajayo ya kanisa na jinsi unavyoweza kushiriki.',
-      action: 'Tazama matukio yajayo',
+      action: 'Tazama shughuli za jumuiya',
     },
   },
 } satisfies Record<Locale, {

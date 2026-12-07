@@ -31,6 +31,11 @@ export function plccOneUrl() {
   return base.includes('#') ? base : `${base}/#/login`;
 }
 
+export function plccOneProgramUrl(program: 'child-sponsorship' | 'building-project' | 'community-activities') {
+  const base = plccOneUrl().split('#', 1)[0].replace(/\/$/, '');
+  return `${base}/#/get-involved/${program}`;
+}
+
 /**
  * "Live prayer" opens Jordan, which finds the Live Huddle the member can join
  * (or says none is live). PLCC Sanctum stays the overflow room for very large

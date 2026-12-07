@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { churchPrograms } from '@/lib/churchPrograms';
+import { plccOneProgramUrl } from '@/lib/env';
 import type { Locale } from '@/lib/i18n';
 
 export function ChurchPrograms({ locale }: { locale: Locale }) {
   const copy = churchPrograms[locale];
   const programs = [
-    { ...copy.sponsorship, href: '/contact?topic=child-sponsorship#church-inquiry' },
-    { ...copy.building, href: '/contact?topic=building-project#church-inquiry' },
-    { ...copy.activities, href: '/events' },
+    { ...copy.sponsorship, href: plccOneProgramUrl('child-sponsorship') },
+    { ...copy.building, href: plccOneProgramUrl('building-project') },
+    { ...copy.activities, href: plccOneProgramUrl('community-activities') },
   ];
 
   return (
