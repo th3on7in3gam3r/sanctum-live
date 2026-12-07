@@ -15,6 +15,7 @@ import {
 import { getPage, listLeaders, type PublicLeader } from '@/lib/api';
 import { prayerJoinUrl } from '@/lib/env';
 import { hasPoster, posterAspect, isPastor, leaderBio, leaderPhotoUrl, leaderSocials, withBuiltInLeaders, type LeaderSocial } from '@/lib/leaders';
+import { pastoralBiographies } from '@/lib/pastoralBiographies';
 import { firstParagraph, headingPairs } from '@/lib/pages';
 import { getDictionary } from '@/lib/locale';
 import { label } from '@/lib/i18n';
@@ -288,6 +289,29 @@ export default async function AboutPage() {
               ))}
             </ul>
           ) : null}
+
+          <div className="mx-auto mt-12 max-w-3xl space-y-4">
+            {pastoralBiographies.map(({ name, role, sections }) => (
+              <details key={name} className="rounded-2xl border border-ink/10 bg-white text-left">
+                <summary className="cursor-pointer rounded-2xl px-5 py-4 font-semibold text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-7">
+                  Read the biography of {name}
+                </summary>
+                <div className="space-y-7 px-5 pb-6 text-[15.5px] leading-relaxed text-ink/80 sm:px-7">
+                  <p className="font-semibold text-ink">{role}</p>
+                  {sections.map(({ heading, blocks }) => (
+                    <section key={heading} className="space-y-3">
+                      <h3 className="font-display text-2xl text-ink">{heading}</h3>
+                      {blocks.map((block) => Array.isArray(block) ? (
+                        <ul key={block[0]} className="list-disc space-y-1 pl-6">
+                          {block.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      ) : <p key={block}>{block}</p>)}
+                    </section>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
 
           {team.length ? (
             <div className="mt-20">
