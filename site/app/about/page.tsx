@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ChurchPrograms } from '@/components/home/ChurchPrograms';
 import { GlowPhoto } from '@/components/GlowPhoto';
 import { cmsMetadata, loadCmsPage } from '@/components/CmsArticle';
 import {
@@ -269,6 +270,8 @@ export default async function AboutPage() {
           </article>
         </div>
       </section>
+
+      <ChurchPrograms locale={locale} />
 
       {/* ── Leadership ───────────────────────────────────────── */}
       <section className="border-y border-ink/10 bg-white px-4 py-20 text-ink sm:px-6 sm:py-24">
