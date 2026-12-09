@@ -400,3 +400,47 @@ export async function listPublicVideos(page = 1) {
   const body = payload as { videos?: unknown[]; hasMore?: boolean };
   return { videos: z.array(galleryVideoSchema).parse(body.videos || []), hasMore: Boolean(body.hasMore) };
 }
+
+/**
+ * Dec 9: PLCC ONE How To videos for the website's /how-to page. Read from the
+ * same library church admins manage in PLCC ONE (the public sections only:
+ * Getting Started and Account & Support). Empty when PLCC ONE can't be reached.
+ */
+export type HowToVideo = {
+  id: string;
+  title: string;
+  description: string | null;
+  videoUrl: string;
+  episode: number | null;
+  duration: string | null;
+  /** ISO time it goes live; null = already live. */
+  availableAt: string | null;
+};
+
+export async function listHowToVideos(): Promise<HowToVideo[]> {
+  const origin = (process.env.PLCC_API_ORIGIN || 'https://one.plccone.org').replace(/\/+$/, '');
+  try {
+    const response = await fetch(`${origin}/api/vault?resource=howto-videos`, {
+      next: { revalidate: 120 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return [];
+    const data = (await response.json()) as { videos?: unknown };
+    const rows = Array.isArray(data.videos) ? data.videos : [];
+    return rows
+      .filter((r): r is Record<string, unknown> => Boolean(r && typeof r === 'object' && typeof (r as any).id === 'string'))
+      .map((r) => ({
+        id: String(r.id),
+        title: String(r.title || '').slice(0, 200),
+        description: typeof r.description === 'string' && r.description.trim() ? r.description.trim().slice(0, 600) : null,
+        videoUrl: typeof r.video_url === 'string' ? r.video_url : '',
+        episode: typeof r.episode === 'number' ? r.episode : null,
+        duration: typeof r.duration === 'string' && r.duration.trim() ? r.duration.trim().slice(0, 12) : null,
+        availableAt: typeof r.available_at === 'string' ? r.available_at : null,
+      }))
+      .filter((v) => v.title)
+      .sort((a, b) => (a.episode ?? 999) - (b.episode ?? 999));
+  } catch {
+    return [];
+  }
+}
