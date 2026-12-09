@@ -20,12 +20,17 @@ export function staffSignInLink(sanctumAppUrl: string): NavLink {
   return { label: 'Staff sign in', href: `${base}/login` };
 }
 
+/** Dec 9: PLCC ONE How To videos — opens without signing in (sign-up and sign-in help). */
+export function howToLink(oneUrl: string): NavLink {
+  return { label: 'How To', href: `${oneUrl.replace(/\/$/, '')}/#/how-to` };
+}
+
 export function footerNav(prayerUrl: string, oneUrl?: string) {
   return {
     gather: [
       { label: 'Visit', href: '/visit' },
       { label: 'Live prayer', href: prayerUrl },
-      ...(oneUrl ? [{ label: 'PLCC ONE', href: oneUrl }] : []),
+      ...(oneUrl ? [{ label: 'PLCC ONE', href: oneUrl }, howToLink(oneUrl)] : []),
       { label: 'Ka Links', href: '/huddles' },
       { label: 'Give', href: 'https://give.plccone.org/' },
       { label: 'Events', href: '/events' },

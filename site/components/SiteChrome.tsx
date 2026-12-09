@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { BrandLockup } from '@plcc/brand/BrandLockup';
 import { BRAND } from '@plcc/brand/brand';
 import { church } from '@/lib/church';
-import { footerNav, MAIN_NAV, type NavLink } from '@/lib/nav';
+import { footerNav, howToLink, MAIN_NAV, type NavLink } from '@/lib/nav';
 import { SocialIcons } from '@/components/SocialIcons';
 import { BookingForm } from '@/components/BookingForm';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
@@ -86,7 +86,8 @@ export function SiteChrome({ children, locale, t, offer = [], prayerUrl, oneUrl,
   const footer = footerNav(prayerUrl, oneUrl);
   const livePrayer = footer.gather.find((link) => link.label === 'Live prayer');
   const give = footer.gather.find((link) => link.label === 'Give');
-  const sticky = footer.gather.filter((link) => link.label !== 'Events' && link.label !== 'Ka Links');
+  const sticky = footer.gather.filter((link) => link.label !== 'Events' && link.label !== 'Ka Links' && link.label !== 'How To');
+  const howTo = oneUrl ? howToLink(oneUrl) : null;
 
   return (
     <div className={home ? 'bg-forest-900 text-on-dark' : 'bg-cream text-ink'}>
@@ -105,6 +106,11 @@ export function SiteChrome({ children, locale, t, offer = [], prayerUrl, oneUrl,
                 </NavAnchor>
               );
             })}
+            {howTo ? (
+              <NavAnchor link={howTo} className="hover:text-gold-light">
+                {label(t, howTo.label)}
+              </NavAnchor>
+            ) : null}
             {liveNow && livePrayer ? (
               <NavAnchor link={{ ...livePrayer, href: '/huddles' }} className="site-button border border-sand/40 px-4 text-on-dark">
                 <LiveDot pulse /> {t.liveNow}
@@ -154,6 +160,7 @@ export function SiteChrome({ children, locale, t, offer = [], prayerUrl, oneUrl,
               );
             })}
             {oneUrl ? <NavAnchor link={{ label: 'Sign in to PLCC ONE', href: oneUrl }} onClick={() => setOpen(false)}>{t.signInOne}</NavAnchor> : null}
+            {howTo ? <NavAnchor link={howTo} onClick={() => setOpen(false)}>{t.howToVideos}</NavAnchor> : null}
             {livePrayer ? <NavAnchor link={livePrayer} onClick={() => setOpen(false)}>{label(t, livePrayer.label)}</NavAnchor> : null}
             {give ? <NavAnchor link={give} onClick={() => setOpen(false)}>{label(t, give.label)}</NavAnchor> : null}
           </nav>

@@ -30,6 +30,7 @@ const en = {
   close: 'Close',
   signIn: 'Sign in',
   signInOne: 'Sign in to PLCC ONE',
+  howToVideos: "How To videos",
   liveNow: 'Live now',
   language: 'Language',
   labels: {
@@ -49,6 +50,7 @@ const en = {
     Leadership: 'Leadership',
     Contact: 'Contact',
     WhatsApp: 'WhatsApp',
+    'How To': "How To",
   } as Record<string, string>,
   footer: {
     gather: 'Gather',
@@ -155,6 +157,7 @@ const en = {
     connectBody: 'Your profile, family, events and sermon notes. Celebrate birthdays with the church family.',
     titheBody: 'Give your tithe and offerings securely, and see your giving history any time.',
     joinLive: 'Join live prayer →',
+    howTo: "New to PLCC ONE? Watch how to create your account",
     open: 'Open {app} →',
   },
   messages: {
@@ -359,6 +362,7 @@ const lg: Dict = {
   close: 'Ggala',
   signIn: 'Yingira',
   signInOne: 'Yingira mu PLCC ONE',
+  howToVideos: "Vidiyo z'okuyiga",
   liveNow: 'Kati butereevu',
   language: 'Olulimi',
   labels: {
@@ -378,6 +382,7 @@ const lg: Dict = {
     Leadership: 'Abakulembeze',
     Contact: 'Tutuukirire',
     WhatsApp: 'WhatsApp',
+    'How To': "Engeri y'okukola",
   },
   footer: {
     gather: 'Okukuŋŋaana',
@@ -484,6 +489,7 @@ const lg: Dict = {
     connectBody: "Ebikukwatako, amaka, emikolo n'ebiwandiiko by'obubaka. Jjaguza amazaalibwa n'amaka g'ekkanisa.",
     titheBody: "Waayo ekimu eky'ekkumi n'ebiweebwayo byo mu ngeri ey'obukuumi, era olabe by'owaddeyo buli kaseera.",
     joinLive: 'Yingira mu kusaba →',
+    howTo: "Oli mupya ku PLCC ONE? Laba engeri y'okukola akawunti yo",
     open: 'Ggulawo {app} →',
   },
   messages: {
@@ -686,6 +692,7 @@ const sw: Dict = {
   close: 'Funga',
   signIn: 'Ingia',
   signInOne: 'Ingia PLCC ONE',
+  howToVideos: "Video za mafunzo",
   liveNow: 'Mubashara sasa',
   language: 'Lugha',
   labels: {
@@ -705,6 +712,7 @@ const sw: Dict = {
     Leadership: 'Uongozi',
     Contact: 'Wasiliana Nasi',
     WhatsApp: 'WhatsApp',
+    'How To': "Mafunzo",
   },
   footer: {
     gather: 'Kusanyika',
@@ -811,6 +819,7 @@ const sw: Dict = {
     connectBody: 'Wasifu wako, familia, matukio na maelezo ya mahubiri. Sherehekea siku za kuzaliwa na familia ya kanisa.',
     titheBody: 'Toa zaka na sadaka zako kwa usalama, na uone historia ya utoaji wako wakati wowote.',
     joinLive: 'Jiunge na maombi mubashara →',
+    howTo: "Mgeni kwenye PLCC ONE? Tazama jinsi ya kufungua akaunti yako",
     open: 'Fungua {app} →',
   },
   messages: {
