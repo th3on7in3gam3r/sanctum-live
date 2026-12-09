@@ -1,3 +1,4 @@
+import { HOW_TO_URL } from '@/lib/nav';
 import { fill, label, type Dict } from '@/lib/i18n';
 import type React from 'react';
 import { Reveal } from '@/components/home/Reveal';
@@ -62,7 +63,7 @@ export function OneBand({ oneUrl, prayerUrl, t }: { oneUrl: string; prayerUrl: s
                 <path d="M13 6l6 6-6 6" />
               </svg>
             </a>
-            <a href="/how-to" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-bold text-gold-light underline underline-offset-4 hover:text-gold">
+            <a href={HOW_TO_URL} className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-bold text-gold-light underline underline-offset-4 hover:text-gold">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M10 8l6 4-6 4z" />

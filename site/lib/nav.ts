@@ -20,9 +20,11 @@ export function staffSignInLink(sanctumAppUrl: string): NavLink {
   return { label: 'Staff sign in', href: `${base}/login` };
 }
 
-/** Dec 9: the website's own How To page (sign-up videos, no account needed). */
+/** PLCC ONE How To videos — open without signing in (sign-up and sign-in help). */
+export const HOW_TO_URL = 'https://one.plccone.org/#/how-to';
+
 export function howToLink(_oneUrl?: string): NavLink {
-  return { label: 'How To', href: '/how-to' };
+  return { label: 'How To', href: HOW_TO_URL };
 }
 
 export function footerNav(prayerUrl: string, oneUrl?: string) {

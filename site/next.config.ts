@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_SENTRY_RELEASE: process.env.VERCEL_GIT_COMMIT_SHA || process.env.SENTRY_RELEASE || '',
     NEXT_PUBLIC_DEPLOY_ENV: process.env.DEPLOY_ENV || '',
   },
+  // Dec 9: the How To videos live in PLCC ONE; old website links forward there.
+  async redirects() {
+    return [{ source: '/how-to', destination: 'https://one.plccone.org/#/how-to', permanent: false }];
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
