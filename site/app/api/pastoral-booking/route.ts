@@ -34,6 +34,16 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: 'Invalid request.' }, { status: 400, headers: noStore });
   }
   const pick = (k: string, max: number) => (typeof body[k] === 'string' ? (body[k] as string).slice(0, max) : undefined);
+  // Dec 10: "Something else" must say what it is; the Pastor's Office sees it at the top of the message.
+  const otherDetail = (pick('otherDetail', 120) || '').replace(/\s+/g, ' ').trim();
+  if (pick('service', 20) === 'other' && otherDetail.length < 2) {
+    return Response.json({ ok: false, error: 'Please tell us what you would like to book.' }, { status: 400, headers: noStore });
+  }
+  const userMessage = (pick('message', 1000) || '').trim();
+  const message =
+    pick('service', 20) === 'other'
+      ? `Requested: ${otherDetail}${userMessage ? `\n\n${userMessage}` : ''}`.slice(0, 1000)
+      : pick('message', 1000);
   const forward = {
     fullName: pick('fullName', 120),
     service: pick('service', 20),
@@ -42,7 +52,7 @@ export async function POST(req: Request) {
     preferredStart: pick('preferredStart', 40),
     timeZone: pick('timeZone', 80),
     officeId: pick('officeId', 40),
-    message: pick('message', 1000),
+    message,
     website: pick('website', 200),
   };
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || '';

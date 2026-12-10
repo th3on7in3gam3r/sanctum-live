@@ -38,6 +38,9 @@ export function BookingForm({ t, pick, onPick }: { t: Dict; pick: number; onPick
   const [email, setEmail] = useState('');
   const [when, setWhen] = useState('');
   const [message, setMessage] = useState('');
+  /** Dec 10: required when "Something else" is picked. */
+  const [otherDetail, setOtherDetail] = useState('');
+  const isOther = serviceKey(pick) === 'other';
   const [trap, setTrap] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -62,6 +65,12 @@ export function BookingForm({ t, pick, onPick }: { t: Dict; pick: number; onPick
       setState('error');
       return;
     }
+    if (isOther && otherDetail.trim().length < 2) {
+      setError(f.needOther);
+      setState('error');
+      document.getElementById('booking-other-detail')?.focus();
+      return;
+    }
     setState('sending');
     setError('');
     let preferredStart: string | undefined;
@@ -82,6 +91,7 @@ export function BookingForm({ t, pick, onPick }: { t: Dict; pick: number; onPick
           timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Kampala',
           officeId: officeId || undefined,
           message: message.trim(),
+          otherDetail: isOther ? otherDetail.trim() : undefined,
           website: trap,
         }),
       });
@@ -93,6 +103,7 @@ export function BookingForm({ t, pick, onPick }: { t: Dict; pick: number; onPick
         setEmail('');
         setWhen('');
         setMessage('');
+        setOtherDetail('');
         return;
       }
       setError((data?.error && String(data.error)) || f.error);
@@ -143,6 +154,23 @@ export function BookingForm({ t, pick, onPick }: { t: Dict; pick: number; onPick
           );
         })}
       </div>
+
+      {isOther && (
+        <label className={`${label} mt-4`}>
+          {f.otherLabel} <span className="text-red-700" aria-hidden="true">*</span>
+          <input
+            id="booking-other-detail"
+            required
+            minLength={2}
+            maxLength={120}
+            value={otherDetail}
+            onChange={(e) => setOtherDetail(e.target.value)}
+            placeholder={f.otherPlaceholder}
+            aria-required="true"
+            className={field}
+          />
+        </label>
+      )}
 
       <div className="my-7 h-px bg-ink/10" />
 
