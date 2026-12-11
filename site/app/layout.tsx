@@ -10,6 +10,7 @@ import { staffSignInLink } from '@/lib/nav';
 import { getDictionary, languageOffer } from '@/lib/locale';
 import { LOCALE_TAGS } from '@/lib/i18n';
 import './globals.css';
+import PopupAnnouncements from '@/components/PopupAnnouncements';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -46,6 +47,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={LOCALE_TAGS[locale]} translate="no" className={`${fraunces.variable} ${manrope.variable}`}>
       <body>
         <SiteChrome locale={locale} t={t} offer={offer} prayerUrl={prayerUrl} oneUrl={plccOneUrl()} liveNow={jordanLive || Boolean(liveRoom)} staffLoginUrl={staffSignInLink(siteEnv().sanctumAppUrl).href} serviceStrip={homeStrip(serviceTimes)}>{children}</SiteChrome>
+        {/* Pop-up announcements leaders publish in PLCC Canaan (Dec 11 2026). */}
+        <PopupAnnouncements endpoint="/api/popups" platform="website" />
       </body>
     </html>
   );
