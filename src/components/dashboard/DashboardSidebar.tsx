@@ -18,7 +18,6 @@ import {
   ShieldAlert,
   ScrollText,
   HandHeart,
-  ChevronDown,
   ExternalLink,
   PanelLeftClose,
   PanelLeftOpen,
@@ -27,6 +26,7 @@ import {
 import { cn } from '../../lib/utils';
 import { cmsApi } from '../../services/api/cmsApi';
 import { PLCC_ONE_URL } from '../../lib/plccLinks';
+import { useExtraTools } from '../../lib/extraTools';
 
 interface DashboardSidebarProps {
   currentPath: string;
@@ -50,15 +50,15 @@ type Item = {
 /**
  * PLCC Sanctum moderator sidebar (approved "Prayer Operations Center" mockup):
  * forest green, gold active item, emblem + PLCC SANCTUM, kente corner.
- * Church website tools sit in their own group underneath.
+ * Prayer tools, then Website tools, then Settings. Rarely used tools hide behind the
+ * "Extra tools" switch in Settings → General Info.
  */
 export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ currentPath, onNavigate, className }) => {
   const { user, organization } = useAuth();
   const { raisedHands = [], liveSession, prayerRooms = [] } = useApp();
   const [reviewCount, setReviewCount] = useState(0);
   const [collapsed, setCollapsed] = useState(false);
-  const inChurch = currentPath.startsWith('/dashboard/church') || currentPath.startsWith('/dashboard/gallery');
-  const [churchOpen, setChurchOpen] = useState(inChurch);
+  const [extraTools] = useExtraTools();
   const mediaOnly = user?.role === 'MEDIA';
   const handsWaiting = raisedHands.filter((h) => h.status === 'WAITING').length;
   const liveRoomId =
@@ -69,47 +69,57 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ currentPath,
     cmsApi.listGalleryAlbums(organization.id).then((result) => setReviewCount(result.reviewCount)).catch(() => undefined);
   }, [organization.id, user?.role]);
 
-  useEffect(() => {
-    if (inChurch) setChurchOpen(true);
-  }, [inChurch]);
-
   const goRooms = () => {
     onNavigate('/dashboard');
     window.setTimeout(() => document.getElementById('ops-rooms')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   };
 
-  const moderatorItems: Item[] = [
+  // Everyday tools first; the rest only when "Extra tools" is switched on in Settings.
+  const prayerItems: Item[] = [
     { label: 'Control Room', path: '/dashboard', icon: LayoutGrid, active: currentPath === '/dashboard', tour: 'dashboard-nav' },
     { label: 'Live Rooms', icon: Radio, onClick: goRooms },
-    { label: 'Participants', path: '/dashboard/participants', icon: Users },
-    {
-      label: 'Raised Hands',
-      icon: Hand,
-      badge: handsWaiting,
-      onClick: () => (liveRoomId ? onNavigate(`/dashboard/prayer-rooms/${liveRoomId}/control`) : goRooms()),
-      active: currentPath.includes('/control'),
-    },
-    { label: 'Prayer Requests', path: '/dashboard/prayer-requests', icon: HandHeart },
     { label: 'Room Schedule', path: '/dashboard/prayer-rooms', icon: CalendarClock, active: currentPath.startsWith('/dashboard/prayer-rooms') && !currentPath.includes('/control') },
-    { label: 'Reports & Incidents', href: PLCC_ONE_URL, icon: ShieldAlert },
-    { label: 'Audit Log', path: '/dashboard/audit', icon: ScrollText },
-    { label: 'Settings', path: '/dashboard/settings', icon: Settings, tour: 'dashboard-settings' },
+    { label: 'Prayer Requests', path: '/dashboard/prayer-requests', icon: HandHeart },
+    ...(extraTools
+      ? [
+          { label: 'Participants', path: '/dashboard/participants', icon: Users },
+          {
+            label: 'Raised Hands',
+            icon: Hand,
+            badge: handsWaiting,
+            onClick: () => (liveRoomId ? onNavigate(`/dashboard/prayer-rooms/${liveRoomId}/control`) : goRooms()),
+            active: currentPath.includes('/control'),
+          },
+        ]
+      : []),
   ];
-  const churchItems: Item[] = [
-    { label: 'Church overview', path: '/dashboard/church', icon: LayoutGrid, active: currentPath === '/dashboard/church' },
-    { label: 'Members', path: '/dashboard/church/members', icon: Users },
-    { label: 'Households', path: '/dashboard/church/households', icon: Home },
-    { label: 'Groups', path: '/dashboard/church/groups', icon: Users },
-    { label: 'Leaders', path: '/dashboard/church/leaders', icon: Users },
-    { label: 'Visit questions', path: '/dashboard/church/faqs', icon: FileText },
-    { label: 'Visitors', path: '/dashboard/church/visitors', icon: Mail },
-    { label: 'Events', path: '/dashboard/church/events', icon: Calendar },
+  const websiteItems: Item[] = [
     { label: 'Sermons', path: '/dashboard/church/sermons', icon: BookOpen },
-    { label: 'Gallery', path: '/dashboard/gallery', icon: Images, badge: reviewCount },
+    { label: 'Events', path: '/dashboard/church/events', icon: Calendar },
     { label: 'Announcements', path: '/dashboard/church/announcements', icon: Bell },
+    { label: 'Gallery', path: '/dashboard/gallery', icon: Images, badge: reviewCount },
+    { label: 'Leaders', path: '/dashboard/church/leaders', icon: Users },
     { label: 'Website Pages', path: '/dashboard/church/pages', icon: FileText },
+    { label: 'FAQs', path: '/dashboard/church/faqs', icon: FileText },
+    { label: 'Visitors', path: '/dashboard/church/visitors', icon: Mail },
+    ...(extraTools
+      ? [
+          { label: 'Church overview', path: '/dashboard/church', icon: LayoutGrid, active: currentPath === '/dashboard/church' },
+          { label: 'Members', path: '/dashboard/church/members', icon: Users },
+          { label: 'Households', path: '/dashboard/church/households', icon: Home },
+          { label: 'Groups', path: '/dashboard/church/groups', icon: Users },
+        ]
+      : []),
   ];
-  const items: Item[] = mediaOnly ? [{ label: 'Gallery', path: '/dashboard/gallery', icon: Images }] : moderatorItems;
+  const adminItems: Item[] = [
+    { label: 'Settings', path: '/dashboard/settings', icon: Settings, tour: 'dashboard-settings' },
+    ...(extraTools
+      ? [
+          { label: 'Audit Log', path: '/dashboard/audit', icon: ScrollText },
+          { label: 'Reports & Incidents', href: PLCC_ONE_URL, icon: ShieldAlert },
+        ]
+      : []),
+  ];
 
   const isActive = (item: Item) => item.active ?? (item.path ? currentPath === item.path || (item.path !== '/dashboard' && currentPath.startsWith(item.path)) : false);
 
@@ -172,17 +182,21 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ currentPath,
           </button>
         </div>
 
-        <nav className="ops-side-nav">{items.map((item) => renderItem(item))}</nav>
-
-        {mediaOnly ? null : (
-          <div className="ops-side-group">
-            <button type="button" onClick={() => setChurchOpen((v) => !v)} aria-expanded={churchOpen} className={cn('ops-side-item is-small', collapsed && 'is-collapsed')}>
-              <Globe className="h-4 w-4 shrink-0" aria-hidden />
-              {collapsed ? null : <span className="flex-1 text-left">Church website</span>}
-              {collapsed ? null : <ChevronDown className={cn('h-4 w-4 transition-transform', churchOpen && 'rotate-180')} aria-hidden />}
-            </button>
-            {churchOpen ? <div className="ops-side-sub">{churchItems.map((item) => renderItem(item, true))}</div> : null}
-          </div>
+        {mediaOnly ? (
+          <nav className="ops-side-nav">{renderItem({ label: 'Gallery', path: '/dashboard/gallery', icon: Images })}</nav>
+        ) : (
+          <>
+            {collapsed ? null : <p className="ops-side-heading">Prayer</p>}
+            <nav className="ops-side-nav" aria-label="Prayer">{prayerItems.map((item) => renderItem(item))}</nav>
+            {collapsed ? null : (
+              <p className="ops-side-heading">
+                <Globe className="h-3.5 w-3.5" aria-hidden /> Website
+              </p>
+            )}
+            <nav className="ops-side-nav" aria-label="Website">{websiteItems.map((item) => renderItem(item, true))}</nav>
+            <div className="ops-side-divider" />
+            <nav className="ops-side-nav" aria-label="Admin">{adminItems.map((item) => renderItem(item))}</nav>
+          </>
         )}
 
         <div className="ops-side-divider" />

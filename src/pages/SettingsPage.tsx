@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import { Building, Palette, Shield, Sliders, Save, AlertTriangle, Check, CreditCard, Users, Video } from 'lucide-react';
 import { cmsApi } from '../services/api/cmsApi';
 import { slugify } from '../lib/utils';
+import { useExtraTools } from '../lib/extraTools';
 import { useUnsavedChanges } from '../hooks/useUnsavedChanges';
 import { ComingSoonBadge } from '../components/common/ComingSoonBadge';
 import { RealtimeEngineStatus } from '../components/common/RealtimeEngineStatus';
@@ -45,6 +46,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate }) => {
   const [savingGeneral, setSavingGeneral] = useState(false);
   const [savingBranding, setSavingBranding] = useState(false);
   const [savingMedia, setSavingMedia] = useState(false);
+  const [extraTools, setExtraToolsOn] = useExtraTools();
   const [checkingYoutube, setCheckingYoutube] = useState(false);
   const [youtubeInput, setYoutubeInput] = useState(organization.youtubeChannelInput || '');
   const [sermonSpeaker, setSermonSpeaker] = useState(organization.defaultSermonSpeaker || 'Pastor GraceLove Hiire');
@@ -243,6 +245,27 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate }) => {
           );
         })}
       </div>
+
+      {activeTab === 'GENERAL' && (
+        <div className="bg-white dark:bg-[#17221D] rounded-3xl p-6 border border-[#E5E6E1] dark:border-[#26362F] flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-bold text-[#16251F] dark:text-[#F8F7F3]">Extra tools</p>
+            <p className="text-xs text-[#68736D] dark:text-[#96A39D] mt-1">
+              Shows Participants, Raised Hands, Members, Households, Groups, Church overview, Audit Log and Reports in the menu. Applies to this browser only.
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={extraTools}
+            aria-label="Extra tools"
+            onClick={() => setExtraToolsOn(!extraTools)}
+            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${extraTools ? 'bg-[#203C32] dark:bg-[#C9A35A]' : 'bg-[#D5D7D0] dark:bg-[#33443C]'}`}
+          >
+            <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${extraTools ? 'translate-x-6' : 'translate-x-1'}`} />
+          </button>
+        </div>
+      )}
 
       {/* Tab 1: General Info */}
       {activeTab === 'GENERAL' && (
