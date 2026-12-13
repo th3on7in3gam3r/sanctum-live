@@ -23,6 +23,8 @@ import { sendError } from '../../http.ts';
 import { cmsRepository } from '../../repositories/cms.ts';
 import { resolveChannel } from '../../youtube/channel.ts';
 import { importYoutubeForOrganization } from '../../youtube/import.ts';
+import { resolveSeriesPlaylists } from '../../youtube/playlists.ts';
+import type { SeriesPlaylist } from '../../../shared/sermonPlaylists.ts';
 import { getPrisma } from '../../prisma.ts';
 import { parseSermonTitle } from '../../../shared/youtube.ts';
 import { lookupYoutube } from '../../youtube/lookup.ts';
@@ -501,11 +503,23 @@ async function saveYoutubeChannel(req: Request, res: Response) {
       channelId = resolved.channelId;
       channelTitle = resolved.channelTitle;
     }
+    let youtubePlaylists: SeriesPlaylist[] | undefined;
+    if (Array.isArray(req.body?.playlists)) {
+      const prisma = getPrisma();
+      const current = prisma
+        ? await prisma.organization.findUnique({ where: { id: actor.organizationId! }, select: { youtubePlaylists: true } })
+        : null;
+      youtubePlaylists = await resolveSeriesPlaylists(
+        req.body.playlists.filter((v: unknown): v is string => typeof v === 'string'),
+        current?.youtubePlaylists,
+      );
+    }
     const organization = await cmsRepository.saveYoutubeChannel(actor.organizationId!, {
       youtubeChannelId: channelId,
       youtubeChannelInput: input || null,
       defaultSermonSpeaker: speaker || null,
       speakerAliases: speakerAliasList(req.body),
+      ...(youtubePlaylists ? { youtubePlaylists } : {}),
     });
     res.json({
       organization,

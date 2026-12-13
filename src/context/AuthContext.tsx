@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { readSeriesPlaylists } from '../../shared/sermonPlaylists.ts';
 import { useAuth as useClerkAuth } from '@clerk/react';
 import { Organization, User, Role } from '../types';
 import { SEED_ORGANIZATION } from '../data/seedData';
@@ -40,6 +41,7 @@ function mapOrganization(row: Record<string, unknown> | null): Organization {
     youtubeChannelInput: typeof row.youtubeChannelInput === 'string' ? row.youtubeChannelInput : undefined,
     defaultSermonSpeaker: typeof row.defaultSermonSpeaker === 'string' ? row.defaultSermonSpeaker : 'Pastor GraceLove Hiire',
     speakerAliases: Array.isArray(row.speakerAliases) ? row.speakerAliases.filter((alias): alias is string => typeof alias === 'string') : [],
+    youtubePlaylists: readSeriesPlaylists(row.youtubePlaylists).map(({ id, title }) => ({ id, title })),
   };
 }
 

@@ -90,3 +90,23 @@ export async function resolveChannel(input: string, fetchImpl: typeof fetch = fe
   const feed = await fetchChannelFeed(channelId, fetchImpl);
   return { channelId, channelTitle: feed.title, feed };
 }
+
+/** Newest videos in one playlist (YouTube's public feed; no API key). Feed title = playlist title. */
+export async function fetchPlaylistFeed(playlistId: string, fetchImpl: typeof fetch = fetch): Promise<VideoFeed> {
+  let response: Response;
+  try {
+    response = await fetchImpl(`https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(playlistId)}`, {
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw new SanctumError('VALIDATION_ERROR', 'YouTube did not respond. Try the playlist again.', 400);
+  }
+  if (!response.ok) {
+    throw new SanctumError('VALIDATION_ERROR', 'That YouTube playlist could not be found. Make sure it is public.', 400);
+  }
+  const feed = parseVideoFeed(await readText(response));
+  if (!feed.title) {
+    throw new SanctumError('VALIDATION_ERROR', 'That YouTube playlist could not be found. Make sure it is public.', 400);
+  }
+  return feed;
+}

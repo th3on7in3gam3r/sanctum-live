@@ -2,6 +2,8 @@ import { DatabaseUnavailable, SanctumError } from '../../shared/errors.ts';
 import { hqThumbnail, kampalaDay, parseSermonTitle } from '../../shared/youtube.ts';
 import { getPrisma } from '../prisma.ts';
 import { fetchChannelFeed, type FeedEntry } from './channel.ts';
+import { refreshSeriesPlaylists } from './playlists.ts';
+import { revalidateSite } from '../cms/revalidateSite.ts';
 
 function requirePrisma() {
   const prisma = getPrisma();
@@ -39,10 +41,11 @@ export async function importYoutubeChannels(organizationId?: string) {
       youtubeChannelId: { not: null },
       ...(organizationId ? { id: organizationId } : {}),
     },
-    select: { id: true, youtubeChannelId: true, defaultSermonSpeaker: true, speakerAliases: true },
+    select: { id: true, youtubeChannelId: true, defaultSermonSpeaker: true, speakerAliases: true, youtubePlaylists: true },
   });
 
   let created = 0;
+  let playlistsChanged = false;
   for (const organization of organizations) {
     if (!organization.youtubeChannelId) continue;
     const feed = await fetchChannelFeed(organization.youtubeChannelId);
@@ -97,7 +100,15 @@ export async function importYoutubeChannels(organizationId?: string) {
         if (!isUniqueConflict(error)) throw error;
       }
     }
+
+    // Series playlists: pick up new videos so the website's series chips stay current.
+    const playlists = await refreshSeriesPlaylists(organization.youtubePlaylists);
+    if (playlists.length && JSON.stringify(playlists) !== JSON.stringify(organization.youtubePlaylists)) {
+      await prisma.organization.update({ where: { id: organization.id }, data: { youtubePlaylists: playlists } });
+      playlistsChanged = true;
+    }
   }
+  if (playlistsChanged) void revalidateSite('sermons');
   return { created };
 }
 

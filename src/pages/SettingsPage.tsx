@@ -50,6 +50,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate }) => {
   const [sermonSpeaker, setSermonSpeaker] = useState(organization.defaultSermonSpeaker || 'Pastor GraceLove Hiire');
   const [speakerAliases, setSpeakerAliases] = useState((organization.speakerAliases || []).join('\n'));
   const [youtubeFound, setYoutubeFound] = useState('');
+  const [seriesPlaylists, setSeriesPlaylists] = useState(
+    (organization.youtubePlaylists || []).map((p) => `https://www.youtube.com/playlist?list=${p.id}`).join('\n'),
+  );
 
   const [savedDefaults, setSavedDefaults] = useState({
     defaultLowBandwidth: true,
@@ -337,19 +340,27 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate }) => {
             setYoutubeFound('');
             try {
               const aliases = speakerAliases.split(/[\n,]/).map((alias) => alias.trim()).filter(Boolean);
+              const playlists = seriesPlaylists.split(/\n/).map((line) => line.trim()).filter(Boolean);
               const result = await cmsApi.saveYoutubeChannel(organization.id, {
                 input: youtubeInput,
                 defaultSermonSpeaker: sermonSpeaker,
                 speakerAliases: aliases,
+                playlists,
               });
+              const savedPlaylists = Array.isArray(result.organization.youtubePlaylists)
+                ? (result.organization.youtubePlaylists as { id?: unknown; title?: unknown }[])
+                  .filter((p) => typeof p.id === 'string' && typeof p.title === 'string')
+                  .map((p) => ({ id: p.id as string, title: p.title as string }))
+                : [];
               setYoutubeFound(result.channelTitle ? `Found: ${result.channelTitle}` : '');
               updateOrganization({
                 youtubeChannelInput: youtubeInput.trim() || undefined,
                 youtubeChannelId: typeof result.organization.youtubeChannelId === 'string' ? result.organization.youtubeChannelId : undefined,
                 defaultSermonSpeaker: sermonSpeaker.trim() || 'Pastor GraceLove Hiire',
                 speakerAliases: aliases,
+                youtubePlaylists: savedPlaylists,
               });
-              addToast(result.message, 'success');
+              addToast(savedPlaylists.length ? `${result.message} Series: ${savedPlaylists.map((p) => p.title).join(', ')}.` : result.message, 'success');
             } catch (error) {
               addToast(error instanceof ApiClientError ? error.message : 'Could not save the YouTube channel.', 'error');
             } finally {
@@ -389,6 +400,24 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate }) => {
               className="w-full rounded-2xl border border-[#E5E6E1] bg-transparent px-4 py-3 text-sm dark:border-[#26362F]"
             />
             <span className="text-xs text-[#68736D] dark:text-[#96A39D]">One name per line. These map to the default sermon speaker.</span>
+          </label>
+          <label className="block space-y-2">
+            <span className="text-xs font-bold text-[#16251F] dark:text-[#F8F7F3]">Series playlists</span>
+            <textarea
+              value={seriesPlaylists}
+              onChange={(event) => setSeriesPlaylists(event.target.value)}
+              rows={5}
+              placeholder={'https://www.youtube.com/playlist?list=PL…\nhttps://www.youtube.com/playlist?list=PL…'}
+              className="w-full rounded-2xl border border-[#E5E6E1] bg-transparent px-4 py-3 text-sm dark:border-[#26362F]"
+            />
+            <span className="text-xs text-[#68736D] dark:text-[#96A39D]">
+              One public YouTube playlist link per line, in the order you want. Each playlist becomes a series button on the website’s Watch page, named like the playlist.
+            </span>
+            {(organization.youtubePlaylists || []).length ? (
+              <span className="block text-xs font-semibold text-[#203C32] dark:text-[#C9A35A]">
+                Now showing: {(organization.youtubePlaylists || []).map((p) => p.title).join(' · ')}
+              </span>
+            ) : null}
           </label>
           <div className="flex flex-wrap gap-3">
             <button type="submit" disabled={savingMedia} className="inline-flex items-center gap-2 rounded-full bg-[#203C32] px-5 py-3 text-xs font-bold text-white disabled:opacity-60 dark:bg-[#C9A35A] dark:text-[#101814]">

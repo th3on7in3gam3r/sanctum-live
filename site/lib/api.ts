@@ -9,6 +9,7 @@ import {
 import { publishedSermonRows } from '@shared/sermons.ts';
 import { PASTOR_MESSAGES, newestFirst, pastorSermons, uploadDayFromHtml } from '@shared/pastorMessages.ts';
 import { kampalaDay, youtubeId } from '@shared/youtube.ts';
+import { applyPlaylistSeries, seriesChips } from '@shared/sermonPlaylists.ts';
 import { mergeCanaanEvents, type CanaanEventRow } from '@shared/canaanEvents.ts';
 import { siteEnv } from './env';
 
@@ -166,8 +167,17 @@ async function youtubeUploadDay(videoId: string): Promise<string | null> {
   }
 }
 
-export async function listSermons(): Promise<PublicSermon[]> {
+const sermonSeriesSchema = z.array(z.object({ title: z.string(), videoIds: z.array(z.string()) }));
+
+/** YouTube playlists the church uses as series, in its order (empty until staff add them). */
+export async function listSermonSeries(): Promise<{ title: string; videoIds: string[] }[]> {
   const payload = await publicGet('/sermons', 'sermons');
+  const parsed = sermonSeriesSchema.safeParse((payload as { series?: unknown } | null)?.series ?? []);
+  return parsed.success ? parsed.data : [];
+}
+
+export async function listSermons(): Promise<PublicSermon[]> {
+  const [payload, series] = await Promise.all([publicGet('/sermons', 'sermons'), listSermonSeries()]);
   const rows = payload
     ? z.object({ sermons: z.array(z.record(z.string(), z.unknown())) }).parse(payload).sermons
     : [];
@@ -185,7 +195,7 @@ export async function listSermons(): Promise<PublicSermon[]> {
     today: kampalaDay(new Date().toISOString()),
   }).map((row) => publicSermonSchema.parse(row));
 
-  return newestFirst([...cms, ...extra]);
+  return newestFirst(applyPlaylistSeries([...cms, ...extra], series, (sermon) => youtubeId(sermon.youtubeUrl)));
 }
 
 export async function getSermon(id: string): Promise<PublicSermon | null> {
@@ -400,3 +410,5 @@ export async function listPublicVideos(page = 1) {
   const body = payload as { videos?: unknown[]; hasMore?: boolean };
   return { videos: z.array(galleryVideoSchema).parse(body.videos || []), hasMore: Boolean(body.hasMore) };
 }
+
+export { seriesChips };

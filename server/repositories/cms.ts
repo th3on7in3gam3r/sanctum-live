@@ -739,12 +739,20 @@ export const cmsRepository = {
 
   async saveYoutubeChannel(
     organizationId: string,
-    input: { youtubeChannelId: string | null; youtubeChannelInput: string | null; defaultSermonSpeaker: string | null; speakerAliases?: string[] }
+    input: {
+      youtubeChannelId: string | null;
+      youtubeChannelInput: string | null;
+      defaultSermonSpeaker: string | null;
+      speakerAliases?: string[];
+      youtubePlaylists?: Prisma.InputJsonValue;
+    }
   ) {
-    return requirePrisma().organization.update({
+    const organization = await requirePrisma().organization.update({
       where: { id: organizationId },
       data: input,
     });
+    if (input.youtubePlaylists !== undefined) refreshSite('sermons');
+    return organization;
   },
 
   async deleteSermon(organizationId: string, actorId: string, id: string) {

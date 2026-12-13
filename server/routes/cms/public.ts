@@ -3,6 +3,7 @@ import { CmsNotFound, Unauthorized } from '../../../shared/errors.ts';
 import { cmsValidationError, eventRsvpSchema, visitorCardSchema } from '../../../shared/validations/cms.ts';
 import { assertPublicRateLimit } from '../../cms/rateLimit.ts';
 import { publishedSermonRows } from '../../../shared/sermons.ts';
+import { readSeriesPlaylists } from '../../../shared/sermonPlaylists.ts';
 import { currentAnnouncements, publishedOnly, upcomingEvents } from '../../cms/publicContent.ts';
 import { sendError } from '../../http.ts';
 import { getPrisma } from '../../prisma.ts';
@@ -171,8 +172,10 @@ async function listSermons(req: Request, res: Response) {
   try {
     const organization = await organizationBySlug(req.params.orgSlug);
     const sermons = publishedSermonRows(await cmsRepository.listSermons(organization.id)).map(withoutPlaceholder);
+    const series = readSeriesPlaylists((organization as { youtubePlaylists?: unknown }).youtubePlaylists)
+      .map(({ title, videoIds }) => ({ title, videoIds }));
     res.setHeader('Cache-Control', PUBLIC_CACHE);
-    res.json({ sermons });
+    res.json({ sermons, series });
   } catch (error) {
     sendError(res, error);
   }

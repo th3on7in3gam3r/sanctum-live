@@ -6,7 +6,7 @@ import { SpeakerFilter } from '@/components/page/SpeakerFilter';
 import { PageHero } from '@/components/page/PageHero';
 import { PhotoTile } from '@/components/page/PhotoTile';
 import { YoutubeFacade } from '@/components/YoutubeFacade';
-import { listSermons, type PublicSermon } from '@/lib/api';
+import { listSermonSeries, listSermons, seriesChips, type PublicSermon } from '@/lib/api';
 import { church } from '@/lib/church';
 import { formatDay } from '@/lib/format';
 import { youtubeId } from '@/lib/youtube';
@@ -65,12 +65,12 @@ function SermonCard({ sermon }: { sermon: PublicSermon }) {
 export default async function SermonsPage({ searchParams }: Search) {
   const [params, { t }] = await Promise.all([searchParams, getDictionary()]);
   const s = t.pages.sermons;
-  const sermons = await listSermons();
+  const [sermons, playlists] = await Promise.all([listSermons(), listSermonSeries()]);
   const series = params.series?.trim() || '';
   const speaker = params.speaker?.trim() || '';
   const page = Math.max(1, Number(params.page) || 1);
   const latest = sermons[0];
-  const seriesNames = [...new Set(sermons.map((item) => item.seriesName).filter((name): name is string => Boolean(name)))];
+  const seriesNames = seriesChips(sermons, playlists);
   const speakers = [...new Set(sermons.map((item) => item.speaker))];
   const filtering = Boolean(series || speaker);
   const pool = filtering ? sermons : sermons.filter((item) => item.id !== latest?.id);

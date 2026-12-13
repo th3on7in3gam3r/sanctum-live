@@ -167,6 +167,8 @@ model Organization {
   youtubeChannelInput       String?
   defaultSermonSpeaker      String?  @default("Pastor GraceLove Hiire")
   speakerAliases            String[] @default([])
+  /// [{ id, title, videoIds }] — YouTube playlists shown as sermon series on the website.
+  youtubePlaylists          Json     @default("[]")
   joinPageMessage           String?  @default("Join your church family in prayer.")
   defaultRoomType           RoomType @default(AUDIO_PRAYER)
   defaultSpeakerPermission  SpeakerPermissionMode @default(ADMIN_APPROVAL_REQUIRED)

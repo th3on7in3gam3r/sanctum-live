@@ -85,6 +85,8 @@ export interface Organization {
   youtubeChannelInput?: string;
   defaultSermonSpeaker?: string;
   speakerAliases?: string[];
+  /** YouTube playlists shown as sermon series on the website. */
+  youtubePlaylists?: { id: string; title: string }[];
   defaultRoomType: RoomType;
   defaultSpeakerPermission: SpeakerPermissionMode;
   defaultRecording: boolean;

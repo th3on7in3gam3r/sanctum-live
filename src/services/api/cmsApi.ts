@@ -271,7 +271,7 @@ export const cmsApi = {
       undefined,
       organizationId
     ),
-  saveYoutubeChannel: (organizationId: string, body: { input: string; defaultSermonSpeaker: string; speakerAliases: string[] }) =>
+  saveYoutubeChannel: (organizationId: string, body: { input: string; defaultSermonSpeaker: string; speakerAliases: string[]; playlists?: string[] }) =>
     cmsFetch<{ organization: Record<string, unknown>; channelTitle: string; message: string }>(
       '/api/cms/youtube/channel',
       { method: 'POST', body: JSON.stringify(body) },
