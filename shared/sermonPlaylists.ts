@@ -78,3 +78,20 @@ export function seriesChips(
   if (!playlists.length) return [...used];
   return [...new Set(playlists.map((p) => p.title))].filter((title) => used.has(title));
 }
+
+/**
+ * Short button names from YouTube playlist titles (Dec 13 2026):
+ * "PLCC Upper Room Prayers." → "Upper Room Prayers",
+ * "PLCC Live Sunday Services." → "Sunday Services",
+ * "Testimonies of Grace I Pastor Grace Love Hiire." → "Testimonies of Grace".
+ */
+export function shortSeriesTitle(title: string): string {
+  const short = String(title || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s+[|I•·–—-]\s+(Pastor|Ps\.?|Pst\.?|Apostle)\b.*$/i, '')
+    .replace(/^PLCC\s+(Live\s+)?/i, '')
+    .replace(/[.\s]+$/, '')
+    .trim();
+  return short || String(title || '').trim();
+}

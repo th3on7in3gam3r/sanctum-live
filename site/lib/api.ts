@@ -9,7 +9,7 @@ import {
 import { publishedSermonRows } from '@shared/sermons.ts';
 import { PASTOR_MESSAGES, newestFirst, pastorSermons, uploadDayFromHtml } from '@shared/pastorMessages.ts';
 import { kampalaDay, youtubeId } from '@shared/youtube.ts';
-import { applyPlaylistSeries, seriesChips } from '@shared/sermonPlaylists.ts';
+import { applyPlaylistSeries, seriesChips, shortSeriesTitle } from '@shared/sermonPlaylists.ts';
 import { mergeCanaanEvents, type CanaanEventRow } from '@shared/canaanEvents.ts';
 import { siteEnv } from './env';
 
@@ -173,7 +173,7 @@ const sermonSeriesSchema = z.array(z.object({ title: z.string(), videoIds: z.arr
 export async function listSermonSeries(): Promise<{ title: string; videoIds: string[] }[]> {
   const payload = await publicGet('/sermons', 'sermons');
   const parsed = sermonSeriesSchema.safeParse((payload as { series?: unknown } | null)?.series ?? []);
-  return parsed.success ? parsed.data : [];
+  return parsed.success ? parsed.data.map((p) => ({ ...p, title: shortSeriesTitle(p.title) })) : [];
 }
 
 export async function listSermons(): Promise<PublicSermon[]> {
