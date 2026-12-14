@@ -25,11 +25,13 @@ const officialPortraits: Record<string, Poster> = {
   Zaake: { src: '/leader-lilian-poster.jpg', aspect: 'aspect-[2/3]' },
   'Joy Namayanja': { src: '/leader-joy-namayanja-poster.webp', aspect: 'aspect-[2/3]' },
   'Faith Karungi': { src: '/leader-faith-karungi-poster.webp', aspect: 'aspect-[2/3]' },
+  'Fiona Mukisa': { src: '/leader-fiona-mukisa-poster.webp', aspect: 'aspect-[2/3]' },
 };
 
 const bioFallbacks: Record<string, string> = {
   'Joy Namayanja': 'Supporting the day-to-day work of the church and helping its ministries stay organized.',
   'Faith Karungi': 'Leading the intercession team in prayer for the church, its families, and the wider community.',
+  'Fiona Mukisa': 'Teaching our children the Word of God and helping them grow in faith every Sunday.',
   Grace:
     'A woman of deep faith and prayer, passionate about seeing lives transformed by the gospel of Christ.',
   Kennedy:
@@ -76,6 +78,7 @@ const builtInLeaders: PublicLeader[] = [
   { id: 'builtin-lilian', name: 'Lilian Serumaga-Zake', role: 'Pastoral PA, International', photoUrl: null, bio: null, sortOrder: 55 },
   { id: 'builtin-joy', name: 'Joy Namayanja', role: 'Church Administration', photoUrl: null, bio: null, sortOrder: 56 },
   { id: 'builtin-faith', name: 'Faith Karungi', role: 'Head of Intercession', photoUrl: null, bio: null, sortOrder: 57 },
+  { id: 'builtin-fiona', name: 'Fiona Mutale Mukisa', role: 'Sunday School Teacher', photoUrl: null, bio: null, sortOrder: 58 },
 ];
 
 /** Which built-in leader each name belongs to (same word-by-word rule as the posters). */
@@ -93,6 +96,7 @@ const builtInKeys: Record<string, string> = {
   Zaake: 'builtin-lilian',
   'Joy Namayanja': 'builtin-joy',
   'Faith Karungi': 'builtin-faith',
+  'Fiona Mukisa': 'builtin-fiona',
 };
 
 /**
